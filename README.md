@@ -28,6 +28,8 @@ Le contenu modifié dans l'administration est enregistré dans une base Cloudfla
 
 La page /admin et l'API /api/admin sont protégées par Cloudflare Access : seule l'adresse e-mail autorisée reçoit un code de connexion. L'API revérifie en plus le jeton signé par Access (signature, audience, émetteur, expiration, e-mail) et refuse tout si la configuration est incomplète. Chaque modification est validée côté serveur (longueurs, adresses en https, formats) avant d'être enregistrée.
 
+La photo et le CV envoyés depuis l'administration sont rangés dans la même base, et servis par /api/fichier/photo et /api/fichier/cv. Leur type est vérifié à partir des premiers octets du fichier, pas de son nom.
+
 Variables à définir dans Cloudflare Pages : ACCES_EQUIPE (le domaine de l'équipe Zero Trust, par exemple nom.cloudflareaccess.com), ACCES_AUD (l'identifiant Audience de l'application Access) et ADMIN_EMAIL. Liaison D1 : DB.
 
 Pour tester l'administration sur son ordinateur : créer un fichier .dev.vars avec MODE_LOCAL=oui, puis npm run dev:complet et ouvrir http://localhost:8788/admin. Ce mode ne marche que sur localhost et ce fichier n'est jamais envoyé sur GitHub.
@@ -60,3 +62,4 @@ v1.2.0 : administration sur yummadev.com/admin (projets, parcours, valise, Yümm
 v1.3.0 : la valise devient une valise d'autocollants, les panneaux de projets s'inclinent en 3D au survol, une section Mon CV en bref résume formation, expériences et compétences, la présentation sous le nom s'écrit toute seule, la barre du haut reste toujours visible et le CV à télécharger tient sur une page. Tout est modifiable dans l'administration. Three.js est retiré, le site est plus léger.
 v1.3.1 : CV d'une page, barre du haut toujours visible, projets en grille avec inclinaison 3D.
 v1.4.0 : retour des touches de clavier en 3D dans la valise, une par compétence, avec l'icône et la couleur choisies dans l'administration (jusqu'à 12). Les outils de chaque compétence s'affichent sous la touche. Les compétences du CV en bref sont rangées en cartes.
+v1.5.0 : onglet Photo et CV dans l'administration pour remplacer la photo du site et le CV téléchargeable (vérification du vrai type de fichier, taille limitée, retour possible à l'original). Retour de la première photo par défaut.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useContenu } from '../contexte.js'
+import { useContenu, useFichier } from '../contexte.js'
 import { allerVers } from '../outils/interactions.js'
 
 const SECTIONS = ['parcours', 'projets', 'yummadev', 'contact']
@@ -10,6 +10,7 @@ const MENU = [
 ]
 
 export default function Navigation({ choisirFiltre }) {
+  const lienCv = useFichier('cv')
   const { profil: PROFIL } = useContenu()
   const [ouvert, setOuvert] = useState(false)
   const [compact, setCompact] = useState(false)
@@ -61,7 +62,7 @@ export default function Navigation({ choisirFiltre }) {
         </button>
         <a href="#yummadev" className={'masque' + (actif === 'yummadev' ? ' actif' : '')}>YümmaDev</a>
         <a href="#contact" className={actif === 'contact' ? 'actif' : ''}>Contact</a>
-        <a className="cv" href={PROFIL.cv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>CV</a>
+        <a className="cv" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>CV</a>
       </nav>
       <div id="menu" ref={menu} role="menu" aria-label="Projets" className={ouvert ? 'ouvert' : ''} style={place} onMouseLeave={sourisFine ? quitter : undefined}>
         {MENU.map((m) => (

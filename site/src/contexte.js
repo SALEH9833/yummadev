@@ -13,7 +13,17 @@ export const DEFAUTS = {
   formation: D.FORMATION,
   experiences: D.EXPERIENCES,
   competences: D.COMPETENCES,
+  fichiers: {},
 }
 
 export const ContexteContenu = createContext(DEFAUTS)
 export const useContenu = () => useContext(ContexteContenu)
+
+// Adresse de la photo ou du CV : le fichier envoyé depuis l'administration s'il existe, sinon celui d'origine
+const ORIGINES = { photo: '/saleh.webp', cv: '/cv.pdf' }
+export const useFichier = (nom) => {
+  const { fichiers, profil } = useContext(ContexteContenu)
+  const f = fichiers?.[nom]
+  if (f?.maj) return `/api/fichier/${nom}?v=${Date.parse(f.maj) || 1}`
+  return nom === 'cv' ? profil?.cv || ORIGINES.cv : ORIGINES[nom]
+}
