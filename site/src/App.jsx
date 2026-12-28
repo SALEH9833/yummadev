@@ -6,6 +6,7 @@ import Valise from './composants/Valise.jsx'
 import Projets from './composants/Projets.jsx'
 import YummaDev from './composants/YummaDev.jsx'
 import Contact from './composants/Contact.jsx'
+import Cv from './composants/Cv.jsx'
 import BoutonHaut from './composants/BoutonHaut.jsx'
 import { activerInteractions } from './outils/interactions.js'
 import { useContenu } from './contexte.js'
@@ -23,6 +24,7 @@ export default function App() {
         <Itineraire />
         <Valise />
         <Projets filtre={filtre} choisirFiltre={setFiltre} />
+        <Cv />
         <YummaDev />
         <Contact />
       </main>

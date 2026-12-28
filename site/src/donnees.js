@@ -7,6 +7,8 @@ export const PROFIL = {
   prenom: 'Saleh',
   email: 'contact@yummadev.com',
   cv: '/cv.pdf',
+  roles: 'Étudiant en cybersécurité · Développeur web · Créateur YümmaDev',
+  presentation: "Du Tchad au Maroc, je construis des applications web solides et j'apprends à protéger les réseaux qui les font tourner. Je cherche un stage de trois mois pour mettre tout ça au service d'une équipe.",
 }
 
 export const CHIFFRES = [
@@ -24,13 +26,17 @@ export const ETAPES = [
   { icone: 'fa-location-dot', quand: "aujourd'hui", titre: 'Bachelor', texte: "Ingénierie des Systèmes d'Information et Réseaux, École Supérieure de Technologie de Safi, Université Cadi Ayyad.", fin: true },
 ]
 
+// La valise : autant d'autocollants que tu veux (12 au plus)
 export const SAVOIRS = [
-  { nom: 'Réseaux', texte: 'Relier les machines et comprendre comment elles se parlent : Cisco CCNA, routage, VLAN.' },
-  { nom: 'Sécurité', texte: "Pare-feu pfSense, détection d'intrusion Suricata, audits et certificats : protéger les données et les personnes." },
-  { nom: 'Web', texte: 'Des sites et des applications avec React, Next.js et Express, en ligne et installables.' },
-  { nom: 'Code', texte: 'Python, JavaScript, PHP et Java : des programmes clairs, faciles à lire et à faire évoluer.' },
-  { nom: 'Données', texte: 'PostgreSQL, MySQL, Neo4j : des bases bien rangées derrière chaque application.' },
-  { nom: 'Vidéos', texte: "J'explique la sécurité en format court sur TikTok et Instagram, sous le nom YümmaDev." },
+  { nom: 'Réseaux', icone: 'fa-network-wired', couleur: '#2b4f86', texte: 'Relier les machines et comprendre comment elles se parlent.', outils: 'Cisco CCNA · routage · VLAN · NAT · DHCP · DNS' },
+  { nom: 'Sécurité', icone: 'fa-shield-halved', couleur: '#e8743b', texte: "Protéger les réseaux et les données : pare-feu, détection d'intrusion, audits et certificats.", outils: 'pfSense · Suricata · Kali Linux · Nmap · Wireshark · OpenSSL' },
+  { nom: 'Web', icone: 'fa-laptop-code', couleur: '#5c8f3e', texte: 'Des applications complètes, du serveur jusqu’à l’écran, en ligne et installables.', outils: 'React · Next.js · Node.js · Express · Flask' },
+  { nom: 'Code', icone: 'fa-code', couleur: '#1d3a66', texte: 'Des programmes clairs, testés et faciles à faire évoluer.', outils: 'JavaScript · Python · Java · PHP · C' },
+  { nom: 'Données', icone: 'fa-database', couleur: '#6a55d8', texte: 'Des bases bien rangées derrière chaque application, et des tableaux de bord pour les comprendre.', outils: 'PostgreSQL · MySQL · Oracle · Neo4j · Pentaho · Power BI' },
+  { nom: 'Systèmes', icone: 'fa-terminal', couleur: '#2e2118', texte: 'Installer, configurer et durcir des serveurs.', outils: 'Linux (Ubuntu, Fedora, RHEL) · FreeBSD · Windows · VirtualBox · GNS3' },
+  { nom: 'DevOps', icone: 'fa-cubes', couleur: '#0f7b8a', texte: 'Mettre une application en boîte et la déployer sans coupure.', outils: 'Docker · Kubernetes · Git · GitHub · Render · Cloudflare' },
+  { nom: 'Conception', icone: 'fa-diagram-project', couleur: '#b4601f', texte: 'Penser une application avant de la coder, et organiser le travail d’équipe.', outils: 'UML · design patterns · PERT · Gantt · LaTeX' },
+  { nom: 'Vidéos', icone: 'fa-video', couleur: '#d9466f', texte: 'J’explique la sécurité et le web en vidéos courtes, sous le nom YümmaDev.', outils: 'TikTok · Instagram · Facebook · YouTube' },
 ]
 
 // categorie : 'securite' ou 'web' · icone : tracé SVG dans une boîte de 80 sur 60
@@ -54,6 +60,28 @@ export const CARTES = [
   { titre: 'L’injection SQL', texte: 'Comprendre une faille web très connue, et comment les développeurs s’en protègent.', couleur: '#e8743b', cachet: 'SAF' },
   { titre: 'Le quiz en direct', texte: 'Mon application de quiz utilisée en classe, avec un QR code pour rejoindre.', couleur: '#5c8f3e', cachet: 'EST' },
   { titre: 'Travail en équipe', texte: 'Exposé sur React à l’École Supérieure de Technologie de Safi et dépôt GitHub partagé pour une équipe de cinq.', couleur: '#8a5a2b', cachet: 'GIT' },
+]
+
+// Mon CV en bref (section du site, avant le contact)
+export const FORMATION = [
+  { titre: "Bachelor Ingénierie des Systèmes d'Information et Réseaux", lieu: 'École Supérieure de Technologie de Safi, Université Cadi Ayyad', dates: '2026 · 2027', enCours: true },
+  { titre: 'Diplôme Universitaire de Technologie, option Sécurité des Systèmes et Réseaux', lieu: 'École Supérieure de Technologie de Safi, Université Cadi Ayyad', dates: '2024 · 2026' },
+  { titre: 'Baccalauréat', lieu: "Lycée Porte d'Avenir, N'Djaména", dates: '2022 · 2023' },
+]
+
+export const EXPERIENCES = [
+  { titre: 'Stage technique', lieu: 'GITECH Solutions', dates: 'Avril · Juin 2026', texte: 'Suivi des présences étudiantes par carte RFID et reconnaissance faciale.' },
+  { titre: "Projet de fin d'études", lieu: 'GraphSense', dates: 'Déc. 2025 · Avril 2026', texte: "Repérer les comptes suspects d'un réseau grâce à l'analyse de graphes." },
+  { titre: "Stage d'initiation", lieu: 'Ciments du Maroc', dates: 'Juillet 2025', texte: "Outil de gestion des billets du restaurant d'entreprise, de l'analyse à la livraison." },
+  { titre: 'Responsable et caissier', lieu: 'Boulangerie HYBAH', dates: '2024', texte: "Clients, commandes et coordination d'équipe." },
+]
+
+export const COMPETENCES = [
+  { groupe: 'Sécurité', liste: 'pfSense · Suricata · Nmap · Wireshark · OpenSSL · Kali Linux' },
+  { groupe: 'Réseaux et systèmes', liste: 'Cisco CCNA · routage · VLAN · Linux · Docker · Kubernetes' },
+  { groupe: 'Développement', liste: 'React · Express · Node.js · Python · Java · PHP' },
+  { groupe: 'Données', liste: 'PostgreSQL · MySQL · Neo4j · Pentaho · Power BI' },
+  { groupe: 'Langues', liste: 'Français · Arabe · Anglais' },
 ]
 
 export const LIENS = [

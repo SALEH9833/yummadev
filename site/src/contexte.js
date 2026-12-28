@@ -10,6 +10,9 @@ export const DEFAUTS = {
   projets: D.PROJETS,
   cartes: D.CARTES,
   liens: D.LIENS,
+  formation: D.FORMATION,
+  experiences: D.EXPERIENCES,
+  competences: D.COMPETENCES,
 }
 
 export const ContexteContenu = createContext(DEFAUTS)

@@ -1,6 +1,8 @@
 import { useContenu } from '../contexte.js'
 import Chiffres from './Chiffres.jsx'
 import Ecrit from './Ecrit.jsx'
+import Roles from './Roles.jsx'
+import { DEFAUTS } from '../contexte.js'
 
 export default function Accueil() {
   const { profil: PROFIL } = useContenu()
@@ -10,7 +12,8 @@ export default function Accueil() {
         <div>
           <p className="note rv">salut, moi c'est</p>
           <h1><Ecrit>{PROFIL.prenom}</Ecrit></h1>
-          <p className="phrase rv">Étudiant en <b>réseaux et cybersécurité</b> à Safi. Je construis des applications web et je protège les réseaux qui les font tourner.</p>
+          <Roles texte={PROFIL.roles || DEFAUTS.profil.roles} />
+          <p className="phrase rv">{PROFIL.presentation || DEFAUTS.profil.presentation}</p>
           <div className="actions rv">
             <a className="btn plein aimant" href="#projets"><i className="fa-solid fa-plane-departure" aria-hidden="true"></i>Voir mes projets</a>
             <a className="btn vide aimant" href={PROFIL.cv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>Télécharger mon CV</a>
