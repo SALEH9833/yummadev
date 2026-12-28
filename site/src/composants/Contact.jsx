@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { useContenu } from '../contexte.js'
+import { useContenu, useFichier } from '../contexte.js'
 import Ecrit from './Ecrit.jsx'
 
 const NOMS = { 'fa-github': 'GitHub', 'fa-linkedin': 'LinkedIn', 'fa-tiktok': 'TikTok', 'fa-instagram': 'Instagram' }
 
 export default function Contact() {
+  const lienCv = useFichier('cv')
   const { liens: LIENS, profil: PROFIL } = useContenu()
   const [copie, setCopie] = useState('')
   const copier = async () => {
@@ -33,7 +34,7 @@ export default function Contact() {
                   <i className={'fa-brands ' + l.icone} aria-hidden="true"></i><span>{l.texte}</span>
                 </a>
               ))}
-              <a className="rond aimant" href={PROFIL.cv} download="CV-Saleh-Mahamat-Saleh.pdf" aria-label="Télécharger mon CV">
+              <a className="rond aimant" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf" aria-label="Télécharger mon CV">
                 <i className="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span>Mon CV</span>
               </a>
             </div>

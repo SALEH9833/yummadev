@@ -68,3 +68,15 @@ input[type=color]{width:54px;height:44px;border:1.5px solid var(--ligne);border-
 .message.ok{background:var(--vert);color:var(--ink)}
 .message.erreur{background:#fde7e5;color:var(--rouge)}
 @media(max-width:760px){.corps{grid-template-columns:1fr}.onglets{position:static;display:flex;overflow-x:auto;gap:6px}.onglets button{white-space:nowrap}.formulaire{grid-template-columns:1fr}.barre .qui{display:none}}
+
+.carte-fichier{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:18px}
+.fichier-apercu{border-radius:14px;background:linear-gradient(#9fc0e3,#d6e5f4);min-height:220px;display:grid;place-items:center;overflow:hidden}
+.fichier-apercu img{max-width:100%;max-height:260px;object-fit:contain;align-self:end}
+.fichier-apercu .pdf{display:grid;gap:10px;justify-items:center;text-align:center;font-weight:700}
+.fichier-apercu .pdf i{font-size:54px;color:#b3261e}
+.fichier-apercu .pdf a{color:var(--ink)}
+.fichier-infos{display:grid;gap:10px;align-content:start}
+.fichier-infos h2{color:var(--ink);font-size:22px}
+.choisir{justify-self:start;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fichier-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.carte-fichier{grid-template-columns:1fr}}

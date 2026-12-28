@@ -1,10 +1,11 @@
-import { useContenu } from '../contexte.js'
+import { DEFAUTS, useContenu, useFichier } from '../contexte.js'
 import Chiffres from './Chiffres.jsx'
 import Ecrit from './Ecrit.jsx'
 import Roles from './Roles.jsx'
-import { DEFAUTS } from '../contexte.js'
 
 export default function Accueil() {
+  const lienPhoto = useFichier('photo')
+  const lienCv = useFichier('cv')
   const { profil: PROFIL } = useContenu()
   return (
     <section id="accueil">
@@ -16,7 +17,7 @@ export default function Accueil() {
           <p className="phrase rv">{PROFIL.presentation || DEFAUTS.profil.presentation}</p>
           <div className="actions rv">
             <a className="btn plein aimant" href="#projets"><i className="fa-solid fa-plane-departure" aria-hidden="true"></i>Voir mes projets</a>
-            <a className="btn vide aimant" href={PROFIL.cv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>Télécharger mon CV</a>
+            <a className="btn vide aimant" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>Télécharger mon CV</a>
           </div>
           <p className="dispo rv"><span></span>Disponible pour un stage de trois mois</p>
         </div>
@@ -30,7 +31,7 @@ export default function Accueil() {
           </svg>
           <div className="ovale a" data-p="-8"></div>
           <div className="ovale b" data-p="-8"></div>
-          <div className="cadre" data-p="10"><img src="/saleh.webp" alt={PROFIL.nom} width="560" height="783" /></div>
+          <div className="cadre" data-p="10"><img src={lienPhoto} alt={PROFIL.nom} width="560" height="711" /></div>
           <div className="badge g" data-p="18"><div><b>3 000 km</b><span>de N'Djaména à Safi</span></div></div>
           <div className="badge d" data-p="18"><div><b>ouvert aux stages</b><span>3 mois · cybersécurité</span></div></div>
         </div>

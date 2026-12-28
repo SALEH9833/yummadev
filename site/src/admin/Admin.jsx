@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { SCHEMAS, verifier } from '../../../lib/schemas.js'
 import { DEFAUTS } from '../contexte.js'
 import Editeur from './Editeur.jsx'
+import Fichiers from './Fichiers.jsx'
 
-const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check' }
-const ORDRE = ['projets', 'etapes', 'savoirs', 'experiences', 'formation', 'competences', 'cartes', 'chiffres', 'liens', 'profil']
+const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check', fichiers: 'fa-image' }
+const ORDRE = ['fichiers', 'projets', 'etapes', 'savoirs', 'experiences', 'formation', 'competences', 'cartes', 'chiffres', 'liens', 'profil']
 
 const dateLisible = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -34,7 +35,7 @@ export default function Admin() {
   }, [])
 
   // Prévient avant de quitter la page avec des modifications non enregistrées
-  const modifiees = useMemo(() => ORDRE.filter((k) => JSON.stringify(brouillon[k]) !== JSON.stringify(contenu[k])), [brouillon, contenu])
+  const modifiees = useMemo(() => ORDRE.filter((k) => k !== 'fichiers' && JSON.stringify(brouillon[k]) !== JSON.stringify(contenu[k])), [brouillon, contenu])
   useEffect(() => {
     const f = (e) => { if (modifiees.length) { e.preventDefault(); e.returnValue = '' } }
     addEventListener('beforeunload', f)
@@ -84,7 +85,7 @@ export default function Admin() {
   )
   if (etat === 'erreur') return <div className="plein"><div className="boite"><h1>Impossible de charger</h1><p>Vérifie ta connexion puis recharge la page.</p></div></div>
 
-  const schema = SCHEMAS[onglet]
+  const schema = onglet === 'fichiers' ? { titre: 'Photo et CV' } : SCHEMAS[onglet]
   const modif = moi?.modifs?.[onglet]
   const sale = modifiees.includes(onglet)
 
@@ -103,7 +104,7 @@ export default function Admin() {
         <nav className="onglets" aria-label="Parties du portfolio">
           {ORDRE.map((k) => (
             <button key={k} className={k === onglet ? 'actif' : ''} onClick={() => setOnglet(k)} aria-current={k === onglet ? 'page' : undefined}>
-              <i className={'fa-solid ' + ICONES[k]} aria-hidden="true"></i>{SCHEMAS[k].titre}
+              <i className={'fa-solid ' + ICONES[k]} aria-hidden="true"></i>{k === 'fichiers' ? 'Photo et CV' : SCHEMAS[k].titre}
               {modifiees.includes(k) && <span className="point" title="Modifications non enregistrées"></span>}
             </button>
           ))}
@@ -112,20 +113,23 @@ export default function Admin() {
           <div className="entete-zone">
             <div>
               <h1>{schema.titre}</h1>
-              <p className="sous">{modif ? `Modifié le ${dateLisible(modif.maj)}` : 'Valeurs d\'origine du site'}</p>
+              {onglet !== 'fichiers' && <p className="sous">{modif ? `Modifié le ${dateLisible(modif.maj)}` : 'Valeurs d\'origine du site'}</p>}
               {schema.aide && <p className="aide">{schema.aide}</p>}
             </div>
           </div>
-          <Editeur cle={onglet} schema={schema} valeur={brouillon[onglet]} changer={(v) => setBrouillon((b) => ({ ...b, [onglet]: v }))} />
+          {onglet === 'fichiers'
+            ? <Fichiers versions={contenu.fichiers} base={moi.base} annoncer={annoncer} misAJour={(nom, v) => setContenu((c) => { const f = { ...(c.fichiers || {}) }; if (v) f[nom] = v; else delete f[nom]; return { ...c, fichiers: f } })} />
+            : <Editeur cle={onglet} schema={schema} valeur={brouillon[onglet]} changer={(v) => setBrouillon((b) => ({ ...b, [onglet]: v }))} />}
         </main>
       </div>
-      <footer className="actions">
+      {onglet !== 'fichiers' && <footer className="actions">
         {message && <p className={'message ' + message.type} role="status">{message.texte}</p>}
         <span className="espace"></span>
         {modif && <button className="bouton discret" onClick={reinitialiser} disabled={envoi}>Revenir à l'origine</button>}
         <button className="bouton discret" onClick={() => setBrouillon((b) => ({ ...b, [onglet]: contenu[onglet] }))} disabled={!sale || envoi}>Annuler</button>
         <button className="bouton" onClick={enregistrer} disabled={!sale || envoi || !moi.base}>{envoi ? 'Enregistrement…' : 'Enregistrer'}</button>
-      </footer>
+      </footer>}
+      {onglet === 'fichiers' && message && <footer className="actions"><p className={'message ' + message.type} role="status">{message.texte}</p></footer>}
     </div>
   )
 }
