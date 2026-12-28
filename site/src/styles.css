@@ -95,36 +95,24 @@ nav button[aria-expanded=true] i{rotate:180deg}
  .escale{grid-template-columns:1fr;gap:16px}
 }
 
-/* Dans ma valise : autocollants sur une valise */
-#savoir{background:var(--vert);overflow:hidden}
-.voyage-valise{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
-.valise{position:relative;perspective:1200px;padding-top:26px}
-.couvercle{position:relative;height:70px;margin:0 6%;background:linear-gradient(#a0522d,#8a4524);border-radius:22px 22px 6px 6px;box-shadow:inset 0 -6px 0 #0002;transform-origin:bottom;transform:rotateX(70deg);transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
-.valise.vu .couvercle{transform:rotateX(0deg)}
-.etiquette{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:8px;padding:6px 14px;font:800 16px Gabarito,sans-serif;color:var(--ink);rotate:-3deg;box-shadow:0 4px 10px #0003}
-.etiquette i{color:var(--accent);font-size:13px}
-.sangle{position:absolute;top:0;bottom:0;width:18px;background:#5a2f17}.sangle.g{left:18%}.sangle.d{right:18%}
-.coffre{position:relative;background:linear-gradient(160deg,#b5653a,#8a4524);border-radius:10px 10px 28px 28px;padding:28px clamp(16px,3vw,30px) 34px;box-shadow:0 40px 70px -40px #2e2118cc,inset 0 0 0 4px #ffffff14}
-.coffre::before,.coffre::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:#5a2f17;opacity:.9}.coffre::before{left:18%}.coffre::after{right:18%}
-.poignee{position:absolute;left:50%;top:-118px;translate:-50% 0;width:120px;height:44px;border:10px solid #5a2f17;border-bottom:0;border-radius:24px 24px 0 0}
-.autocollants{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.autocollant{--c:#2b4f86;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 16px;border-radius:999px;border:3px solid #fff;background:var(--c);color:#fff;font:700 15px Figtree,sans-serif;cursor:pointer;rotate:var(--r);box-shadow:0 6px 0 #0000002e,0 10px 18px -8px #0008;transition:rotate .3s,scale .3s,box-shadow .3s;opacity:0;scale:.4}
-.valise.vu .autocollant{animation:colle .55s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.6s + var(--i)*.07s)}
-@keyframes colle{to{opacity:1;scale:1}}
-.autocollant:hover{rotate:0deg;scale:1.08}
-.autocollant.choisi{rotate:0deg;scale:1.12;box-shadow:0 0 0 4px #ffd08a,0 10px 18px -8px #0008}
-.autocollant i{font-size:16px}
-.detail-savoir{--c:#2b4f86;background:#fff;border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 30px 60px -36px #1d3a66aa;border-top:8px solid var(--c);animation:detail .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes detail{from{opacity:0;translate:0 16px}}
-.grand-ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:28px;margin-bottom:14px;rotate:-6deg}
-.detail-savoir h3{font-size:30px;margin-bottom:8px}
-.detail-savoir p{font-size:17px}
-.puces{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.puces li{padding:6px 12px;border-radius:99px;background:var(--creme);border:1px solid var(--ligne);font-weight:600;font-size:14px;color:var(--ink)}
-.nav-savoir{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700;color:var(--ink)}
-.nav-savoir button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
-.nav-savoir button:hover{background:var(--bleu)}
-@media(max-width:860px){.voyage-valise{grid-template-columns:1fr}.poignee{top:-110px}}
+/* Dans ma valise : touches de clavier en 3D */
+#savoir{position:relative;overflow:hidden;background:var(--vert);text-align:center;padding:clamp(64px,8vw,96px) 0 clamp(48px,6vw,72px)}
+#savoir .tete h2{font-size:clamp(34px,5vw,56px)}
+#savoir .tete p:last-child{font-weight:600;margin-top:6px}
+.scene{position:relative;height:clamp(330px,52vh,480px);margin:10px 0 8px}
+#piste{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;z-index:1}
+#piste::-webkit-scrollbar{display:none}
+#piste.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+#piste article{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center}
+#piste h3{font:400 clamp(76px,13vw,190px)/1 Yellowtail,cursive;color:var(--paper);letter-spacing:0;text-shadow:0 4px 0 #1d3a6614}
+#touches{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#desc{display:inline-block;min-height:3.4em;text-align:center;max-width:min(560px,92vw);font-size:clamp(16px,1.6vw,19px);font-weight:600;background:#fffaf1e6;padding:10px 18px;border-radius:14px;transition:opacity .25s}
+#ctl{display:flex;justify-content:center;gap:12px;margin-top:18px}
+#ctl button{height:52px;min-width:52px;padding:0 20px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:600 16px Figtree,sans-serif;cursor:pointer;position:relative;overflow:hidden}
+#ctl button:hover{background:var(--bleu)}
+#ctl svg{display:block;width:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.puces{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px}
+.puces li{padding:4px 11px;border-radius:99px;background:#fff;border:1px solid var(--ligne);font-weight:600;font-size:13px;color:var(--ink)}
 
 /* Projets : panneaux rapportés du voyage */
 #projets{position:relative;background:radial-gradient(#ffffff17 1.2px,transparent 1.4px) 0 0/22px 22px,linear-gradient(160deg,var(--bleu),var(--ink));color:#f4efe6;border-radius:40px 40px 0 0;z-index:2}
@@ -263,7 +251,7 @@ nav button[aria-expanded=true] i{rotate:180deg}
 #contact footer{position:relative;z-index:1;text-align:center;padding:80px 0 10px;font-weight:600;color:#c9d7ea}
 #contact footer span{font:400 48px Yellowtail,cursive;color:#fff;display:block}
 @media(max-width:820px){.envol{grid-template-columns:1fr}.ciel{max-width:320px;order:-1}}
-@media(prefers-reduced-motion:reduce){.couvercle{transform:none}.autocollant{opacity:1;scale:1}.ecrit .mot{clip-path:none}.ecrit svg path{stroke-dashoffset:0}.escale .carte{opacity:1;translate:none}.chiffres b i{opacity:1;translate:none}}
+@media(prefers-reduced-motion:reduce){.ecrit .mot{clip-path:none}.ecrit svg path{stroke-dashoffset:0}.escale .carte{opacity:1;translate:none}.chiffres b i{opacity:1;translate:none}}
 
 
 /* Mon CV en bref */
@@ -281,10 +269,14 @@ nav button[aria-expanded=true] i{rotate:180deg}
 .cv-dates{display:flex;align-items:center;gap:8px;font:700 19px Caveat,cursive;color:var(--accent)}
 .cv-encours{font:700 11px Figtree,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.06em;background:var(--vert);color:var(--ink);padding:2px 8px;border-radius:99px}
 .cv-role{display:inline-block;margin-top:2px;font-weight:600;font-size:14px;color:var(--bleu)}
-.cv-comp{display:grid;gap:14px}
-.cv-comp b{display:block;color:var(--ink);margin-bottom:6px}
-.cv-comp ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
-.cv-comp li{padding:5px 11px;border-radius:99px;background:#fff;border:1px solid var(--ligne);font-weight:600;font-size:13.5px;transition:background .2s,color .2s}
+.cv-tete-comp{margin-top:44px}
+.cv-comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.cv-carte{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:16px 16px 18px;transition:translate .3s,box-shadow .3s}
+.cv-carte:hover{translate:0 -4px;box-shadow:0 18px 34px -26px #1d3a66aa}
+.cv-comp b{display:flex;align-items:center;gap:10px;color:var(--ink);margin-bottom:10px;font-size:16px}
+.cv-comp b i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--creme);color:var(--bleu);font-size:14px}
+.cv-comp ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.cv-comp li{padding:4px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--ligne);font-weight:600;font-size:13px;transition:background .2s,color .2s}
 .cv-comp li:hover{background:var(--ink);color:#fff}
 .cv-action{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;text-align:center;background:var(--vert2);border:1px solid #cfe5ab;border-radius:22px;padding:22px}
 @media(max-width:860px){.cv-grille{grid-template-columns:1fr}}

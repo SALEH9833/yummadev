@@ -1,5 +1,7 @@
 import { useContenu } from '../contexte.js'
 
+const ICONES = { 'Sécurité': 'fa-shield-halved', 'Réseaux et systèmes': 'fa-network-wired', 'Développement': 'fa-code', 'Données': 'fa-database', 'Langues': 'fa-language' }
+
 // Mon CV en bref : l'essentiel en un coup d'œil, et le PDF complet à télécharger
 export default function Cv() {
   const { formation, experiences, competences, profil } = useContenu()
@@ -34,16 +36,16 @@ export default function Cv() {
                 </li>
               ))}
             </ol>
-            <h3 className="cv-tete rv"><i className="fa-solid fa-list-check" aria-hidden="true"></i>Compétences</h3>
-            <div className="cv-comp">
-              {competences.map((c, i) => (
-                <div key={i + c.groupe} className="rv">
-                  <b>{c.groupe}</b>
-                  <ul>{String(c.liste).split('·').map((o) => o.trim()).filter(Boolean).map((o) => <li key={o}>{o}</li>)}</ul>
-                </div>
-              ))}
-            </div>
           </div>
+        </div>
+        <h3 className="cv-tete rv cv-tete-comp"><i className="fa-solid fa-list-check" aria-hidden="true"></i>Compétences</h3>
+        <div className="cv-comp">
+          {competences.map((c, i) => (
+            <div key={i + c.groupe} className="cv-carte rv">
+              <b><i className={'fa-solid ' + (ICONES[c.groupe] || 'fa-circle-check')} aria-hidden="true"></i>{c.groupe}</b>
+              <ul>{String(c.liste).split('·').map((o) => o.trim()).filter(Boolean).map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
+          ))}
         </div>
         <div className="cv-action rv">
           <p>Le CV complet, avec tous les projets et les modules suivis :</p>
