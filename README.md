@@ -7,7 +7,7 @@ Je suis étudiant en Bachelor Ingénierie des Systèmes d'Information et Réseau
 ## Technologies
 
 React 19 et Vite pour le site.
-Effets 3D en CSS (carrousel des projets), sans bibliothèque lourde.
+Effets 3D en CSS (inclinaison des cartes), sans bibliothèque lourde.
 Polices et icônes servies par le site lui même, sans appel à un service externe.
 Hébergement sur Cloudflare Pages.
 
@@ -57,4 +57,4 @@ v1.0.0 : première version du portfolio (accueil avec photo animée, itinéraire
 v1.0.1 : CV téléchargeable (version web sans numéro de téléphone) et vrai lien LinkedIn.
 v1.1.0 : la page bouge davantage. Les chiffres comptent et brillent, l'itinéraire se trace avec un avion au fil du défilement, les titres manuscrits s'écrivent sous les yeux, et le contact devient un ciel de nuit avec un avion qui décolle de Safi, un bouton pour copier l'adresse et des boutons ronds pour les réseaux.
 v1.2.0 : administration sur yummadev.com/admin (projets, parcours, valise, YümmaDev, chiffres, liens, profil), base Cloudflare D1, connexion par Cloudflare Access.
-v1.3.0 : les projets tournent dans un carrousel 3D (avec une vue en grille), la valise devient une valise d'autocollants, et une section Mon CV en bref résume formation, expériences et compétences. Tout est modifiable dans l'administration. Three.js est retiré, le site est plus léger.
+v1.3.0 : la valise devient une valise d'autocollants, les panneaux de projets s'inclinent en 3D au survol, une section Mon CV en bref résume formation, expériences et compétences, la présentation sous le nom s'écrit toute seule, la barre du haut reste toujours visible et le CV à télécharger tient sur une page. Tout est modifiable dans l'administration. Three.js est retiré, le site est plus léger.

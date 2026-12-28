@@ -94,7 +94,7 @@ export function activerInteractions() {
   }
 
   // Cartes qui s'inclinent
-  Q('.postale,.billet,.carte').forEach((el) => {
+  Q('.postale,.billet,.carte,.projet .panneau').forEach((el) => {
     el.classList.add('tilt')
     const reflet = document.createElement('span')
     reflet.className = 'reflet'
