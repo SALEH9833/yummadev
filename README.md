@@ -63,3 +63,4 @@ v1.3.0 : la valise devient une valise d'autocollants, les panneaux de projets s'
 v1.3.1 : CV d'une page, barre du haut toujours visible, projets en grille avec inclinaison 3D.
 v1.4.0 : retour des touches de clavier en 3D dans la valise, une par compétence, avec l'icône et la couleur choisies dans l'administration (jusqu'à 12). Les outils de chaque compétence s'affichent sous la touche. Les compétences du CV en bref sont rangées en cartes.
 v1.5.0 : onglet Photo et CV dans l'administration pour remplacer la photo du site et le CV téléchargeable (vérification du vrai type de fichier, taille limitée, retour possible à l'original). Retour de la première photo par défaut.
+v1.5.1 : vraie carte d'aperçu pour les partages de lien (og.jpg, 1200 x 630), photo par défaut en meilleure qualité.
