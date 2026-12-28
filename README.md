@@ -42,3 +42,4 @@ Dossier de sortie : site/dist
 ## Versions
 
 v1.0.0 : première version du portfolio (accueil avec photo animée, itinéraire, valise en 3D, projets, YümmaDev, contact).
+v1.0.1 : CV téléchargeable (version web sans numéro de téléphone) et vrai lien LinkedIn.

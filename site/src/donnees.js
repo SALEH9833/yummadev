@@ -56,10 +56,9 @@ export const CARTES = [
   { titre: 'Travail en équipe', texte: 'Exposé sur React à l’École Supérieure de Technologie de Safi et dépôt GitHub partagé pour une équipe de cinq.', couleur: '#8a5a2b', cachet: 'GIT' },
 ]
 
-// À compléter : l'adresse exacte du profil LinkedIn
 export const LIENS = [
   { icone: 'fa-github', texte: 'GitHub · SALEH9833', url: 'https://github.com/SALEH9833' },
-  { icone: 'fa-linkedin', texte: 'LinkedIn · Saleh Mahamat', url: 'https://www.linkedin.com' },
+  { icone: 'fa-linkedin', texte: 'LinkedIn · Saleh Mahamat Saleh', url: 'https://www.linkedin.com/in/saleh-mahamat-saleh-1bb8632b0/' },
   { icone: 'fa-tiktok', texte: 'TikTok · @yummadev', url: 'https://www.tiktok.com/@yummadev' },
   { icone: 'fa-instagram', texte: 'Instagram · @yummadev', url: 'https://www.instagram.com/yummadev' },
 ]
