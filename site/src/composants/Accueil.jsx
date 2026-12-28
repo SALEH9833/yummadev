@@ -31,7 +31,7 @@ export default function Accueil() {
           </svg>
           <div className="ovale a" data-p="-8"></div>
           <div className="ovale b" data-p="-8"></div>
-          <div className="cadre" data-p="10"><img src={lienPhoto} alt={PROFIL.nom} width="560" height="711" /></div>
+          <div className="cadre" data-p="10"><img src={lienPhoto} alt={PROFIL.nom} width="560" height="707" /></div>
           <div className="badge g" data-p="18"><div><b>3 000 km</b><span>de N'Djaména à Safi</span></div></div>
           <div className="badge d" data-p="18"><div><b>ouvert aux stages</b><span>3 mois · cybersécurité</span></div></div>
         </div>
