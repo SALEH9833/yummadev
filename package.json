@@ -1,11 +1,18 @@
 {
   "name": "yummadev",
   "private": true,
-  "workspaces": ["site"],
+  "type": "module",
+  "workspaces": [
+    "site"
+  ],
   "scripts": {
     "dev": "npm run dev -w site",
     "build": "npm run build -w site",
     "preview": "npm run preview -w site",
-    "lint": "npm run lint -w site"
+    "lint": "npm run lint -w site",
+    "dev:complet": "npm run build && wrangler pages dev site/dist --d1 DB=yummadev-local --port 8788"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

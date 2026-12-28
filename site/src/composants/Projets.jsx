@@ -1,4 +1,4 @@
-import { PROJETS } from '../donnees.js'
+import { useContenu } from '../contexte.js'
 import Ecrit from './Ecrit.jsx'
 
 const PALETTE = [['#d6eea0', '#2e2118', '#6f9a3a'], ['#c3d4ea', '#1d3a66', '#2b4f86'], ['#ecdcc4', '#5b3a1c', '#b4601f'], ['#e2c8a6', '#4a2c12', '#8a5600'], ['#e3f2c6', '#3f5a1a', '#86b052'], ['#b9cde6', '#1d3a66', '#2b4f86']]
@@ -6,6 +6,7 @@ const ANGLES = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg']
 const FILTRES = [['tous', 'Tous'], ['securite', 'Sécurité et réseaux'], ['web', 'Applications web']]
 
 export default function Projets({ filtre, choisirFiltre }) {
+  const { projets: PROJETS } = useContenu()
   return (
     <section id="projets">
       <div className="wrap">
@@ -22,7 +23,7 @@ export default function Projets({ filtre, choisirFiltre }) {
             const [panneau, encre, ecran] = PALETTE[i % PALETTE.length]
             const visible = filtre === 'tous' || p.categorie === filtre
             return (
-              <a key={p.nom} className={'projet' + (visible ? '' : ' cache')} href={'https://github.com/SALEH9833/' + p.depot}>
+              <a key={i + p.nom} className={'projet' + (visible ? '' : ' cache')} href={'https://github.com/SALEH9833/' + p.depot}>
                 <div className="panneau" style={{ background: panneau }}>
                   {p.enLigne && <span className="enligne">EN LIGNE</span>}
                   <p className="nom" style={{ color: encre }}>{p.nom}</p>

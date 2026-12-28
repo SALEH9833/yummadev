@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CHIFFRES } from '../donnees.js'
+import { useContenu } from '../contexte.js'
 import { useVu } from '../outils/useVu.js'
 
 const ICONES = ['fa-code-branch', 'fa-certificate', 'fa-briefcase', 'fa-language']
@@ -19,12 +19,12 @@ function Compteur({ valeur, vu }) {
 
 function Carte({ c, i }) {
   const [ref, vu] = useVu(0.6)
-  const nombre = typeof c.valeur === 'number'
+  const nombre = /^\d{1,6}$/.test(String(c.valeur))
   return (
     <div ref={ref} className={vu ? 'vu' : ''} style={{ '--d': i * 0.6 + 's' }}>
       <span className="ico"><i className={'fa-solid ' + ICONES[i % ICONES.length]} aria-hidden="true"></i></span>
       <b aria-label={String(c.valeur)}>
-        {nombre ? <Compteur valeur={c.valeur} vu={vu} /> : [...String(c.valeur)].map((l, k) => <i key={k} style={{ '--k': k }} aria-hidden="true">{l}</i>)}
+        {nombre ? <Compteur valeur={Number(c.valeur)} vu={vu} /> : [...String(c.valeur)].map((l, k) => <i key={k} style={{ '--k': k }} aria-hidden="true">{l}</i>)}
       </b>
       <span>{c.texte}</span>
     </div>
@@ -32,5 +32,6 @@ function Carte({ c, i }) {
 }
 
 export default function Chiffres() {
-  return <div className="chiffres">{CHIFFRES.map((c, i) => <Carte key={c.texte} c={c} i={i} />)}</div>
+  const { chiffres: CHIFFRES } = useContenu()
+  return <div className="chiffres">{CHIFFRES.map((c, i) => <Carte key={i + c.texte} c={c} i={i} />)}</div>
 }

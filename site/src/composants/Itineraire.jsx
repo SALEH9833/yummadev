@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ETAPES } from '../donnees.js'
+import { useContenu } from '../contexte.js'
 
 // La ligne se remplit et l'avion avance au fil du défilement ; chaque escale s'allume quand il l'atteint
 const calme = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function Itineraire() {
+  const { etapes: ETAPES } = useContenu()
   const ligne = useRef(null)
   const [p, setP] = useState(calme ? 1 : 0)
 
@@ -33,7 +34,7 @@ export default function Itineraire() {
           <span className="trace" aria-hidden="true"></span>
           <i className="fa-solid fa-plane avionTrace" aria-hidden="true"></i>
           {ETAPES.map((e, i) => (
-            <div className={'escale' + (e.fin ? ' fin' : '') + (p >= i / (n - 1) - 0.02 ? ' atteint' : '')} key={e.titre}>
+            <div className={'escale' + (e.fin ? ' fin' : '') + (p >= i / (n - 1) - 0.02 ? ' atteint' : '')} key={i + e.titre}>
               <div className="pastille"><i className={'fa-solid ' + e.icone} aria-hidden="true"></i></div>
               <div className="carte"><p className="quand">{e.quand}</p><h3>{e.titre}</h3><p>{e.texte}</p></div>
             </div>

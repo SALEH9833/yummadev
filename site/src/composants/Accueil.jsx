@@ -1,8 +1,9 @@
-import { PROFIL } from '../donnees.js'
+import { useContenu } from '../contexte.js'
 import Chiffres from './Chiffres.jsx'
 import Ecrit from './Ecrit.jsx'
 
 export default function Accueil() {
+  const { profil: PROFIL } = useContenu()
   return (
     <section id="accueil">
       <div className="wrap">

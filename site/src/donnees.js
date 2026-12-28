@@ -1,6 +1,6 @@
 // Tout le contenu du portfolio est ici.
 // Pour ajouter un projet ou changer un texte, on modifie seulement ce fichier.
-// Plus tard, le site d'administration remplira ces mêmes données.
+// Ce sont les valeurs par défaut : ce que tu modifies dans l'administration (yummadev.com/admin) passe devant.
 
 export const PROFIL = {
   nom: 'Saleh Mahamat Saleh',
@@ -10,10 +10,10 @@ export const PROFIL = {
 }
 
 export const CHIFFRES = [
-  { valeur: 12, texte: 'projets sur GitHub' },
+  { valeur: '12', texte: 'projets sur GitHub' },
   { valeur: 'CCNA', texte: 'certification Cisco' },
-  { valeur: 2, texte: 'stages en entreprise' },
-  { valeur: 3, texte: 'langues : français, arabe, anglais' },
+  { valeur: '2', texte: 'stages en entreprise' },
+  { valeur: '3', texte: 'langues : français, arabe, anglais' },
 ]
 
 export const ETAPES = [
