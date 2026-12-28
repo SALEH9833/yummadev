@@ -18,7 +18,19 @@ site/src/donnees.js : tout le contenu (étapes, projets, cartes postales, liens)
 site/src/composants : une partie de la page par fichier.
 site/public/_headers : les en têtes de sécurité envoyées par Cloudflare (CSP, HSTS, protection contre l'intégration dans un cadre).
 
-Un site d'administration viendra plus tard dans un dossier à part, pour gérer le contenu sans toucher au code.
+functions : l'API (Cloudflare Pages Functions). /api/contenu donne le contenu public, /api/admin permet de le modifier.
+lib : le code partagé par l'API et l'administration (règles de validation, base de données, vérification de la connexion).
+site/admin.html et site/src/admin : la page d'administration, sur yummadev.com/admin.
+
+## Administration
+
+Le contenu modifié dans l'administration est enregistré dans une base Cloudflare D1 (une ligne par partie : projets, parcours, valise, YümmaDev, chiffres, liens, profil). Si une partie n'a jamais été modifiée, le site affiche les valeurs de site/src/donnees.js.
+
+La page /admin et l'API /api/admin sont protégées par Cloudflare Access : seule l'adresse e-mail autorisée reçoit un code de connexion. L'API revérifie en plus le jeton signé par Access (signature, audience, émetteur, expiration, e-mail) et refuse tout si la configuration est incomplète. Chaque modification est validée côté serveur (longueurs, adresses en https, formats) avant d'être enregistrée.
+
+Variables à définir dans Cloudflare Pages : ACCES_EQUIPE (le domaine de l'équipe Zero Trust, par exemple nom.cloudflareaccess.com), ACCES_AUD (l'identifiant Audience de l'application Access) et ADMIN_EMAIL. Liaison D1 : DB.
+
+Pour tester l'administration sur son ordinateur : créer un fichier .dev.vars avec MODE_LOCAL=oui, puis npm run dev:complet et ouvrir http://localhost:8788/admin. Ce mode ne marche que sur localhost et ce fichier n'est jamais envoyé sur GitHub.
 
 ## Lancer le projet
 
@@ -44,3 +56,4 @@ Dossier de sortie : site/dist
 v1.0.0 : première version du portfolio (accueil avec photo animée, itinéraire, valise en 3D, projets, YümmaDev, contact).
 v1.0.1 : CV téléchargeable (version web sans numéro de téléphone) et vrai lien LinkedIn.
 v1.1.0 : la page bouge davantage. Les chiffres comptent et brillent, l'itinéraire se trace avec un avion au fil du défilement, les titres manuscrits s'écrivent sous les yeux, et le contact devient un ciel de nuit avec un avion qui décolle de Safi, un bouton pour copier l'adresse et des boutons ronds pour les réseaux.
+v1.2.0 : administration sur yummadev.com/admin (projets, parcours, valise, YümmaDev, chiffres, liens, profil), base Cloudflare D1, connexion par Cloudflare Access.

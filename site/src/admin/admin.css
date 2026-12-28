@@ -1,0 +1,70 @@
+:root{--ink:#1d3a66;--bleu:#2b4f86;--creme:#f4efe6;--paper:#fffaf1;--vert:#d9f0b4;--accent:#e8743b;--ligne:#e3d8c6;--brun:#2e2118;--rouge:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 15px/1.5 Figtree,system-ui,sans-serif;color:var(--brun);background:var(--creme)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.plein{min-height:100vh;display:grid;place-items:center;padding:20px}
+.boite{background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:34px;max-width:420px;text-align:center;display:grid;gap:14px;justify-items:center}
+.boite i{font-size:34px;color:var(--accent)}
+.boite h1{color:var(--ink);font-size:24px}
+.bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.bouton:hover:not(:disabled){background:var(--bleu)}
+.bouton:disabled{opacity:.45;cursor:not-allowed}
+.bouton.discret{background:transparent;color:var(--ink)}
+.bouton.discret:hover:not(:disabled){background:var(--vert)}
+.admin{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr auto}
+.barre{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px max(3vw,14px);background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.barre .logo{font:400 28px Yellowtail,cursive}
+.barre .titre-barre{font-weight:700;opacity:.8}
+.barre a,.barre .qui{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;min-height:40px;padding:0 10px;border-radius:99px}
+.barre a:hover{background:#ffffff1f}
+.barre .qui{opacity:.8}
+.espace{flex:1}
+.alerte{background:#fff3e0;color:#7a3b00;padding:10px max(3vw,14px);font-weight:600}
+.corps{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px max(3vw,14px) 120px;max-width:1200px;width:100%;margin:auto}
+.onglets{display:grid;gap:4px;align-content:start;position:sticky;top:76px}
+.onglets button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.onglets button i{width:18px;text-align:center;color:var(--bleu)}
+.onglets button:hover{background:#fff}
+.onglets button.actif{background:var(--ink);color:#fff}.onglets button.actif i{color:#ffd08a}
+.onglets .point{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:auto}
+.zone h1{font-size:28px;color:var(--ink)}
+.sous{color:#7a6655;font-size:14px}
+.aide{margin-top:8px;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:10px 14px;font-size:14px}
+.entete-zone{margin-bottom:18px}
+.liste{display:grid;gap:10px}
+.element{background:#fff;border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.element.ouvert{box-shadow:0 18px 40px -30px #1d3a6699;border-color:#c9d7ea}
+.tete-element{display:flex;align-items:center;gap:4px;padding:6px}
+.titre-element{flex:1;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px;border:0;background:none;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;min-width:0}
+.titre-element .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--creme);font-size:13px;flex:none}
+.titre-element i{margin-left:auto;transition:rotate .2s;color:#9a8a76}
+.element.ouvert .titre-element i{rotate:180deg}
+.pastille-cat{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--vert);color:var(--ink)}
+.icone{width:40px;height:40px;border-radius:10px;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
+.icone:hover:not(:disabled){background:var(--creme)}
+.icone:disabled{opacity:.3;cursor:default}
+.icone.danger{color:var(--rouge)}
+.formulaire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:16px 18px 20px;border-top:1px solid var(--ligne)}
+.element.ouvert>.formulaire:first-child{border-top:0}
+.champ{display:grid;gap:6px;min-width:0}
+.champ:has(textarea),.champ:has(.apercu-trace){grid-column:1/-1}
+.champ label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;color:var(--ink)}
+.champ small{font-weight:500;color:#9a8a76}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--ligne);border-radius:10px;background:var(--paper)}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--bleu);outline:none;background:#fff}
+.ligne-champ{display:flex;align-items:center;gap:10px}
+.apercu-icone{width:44px;height:44px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--vert);color:var(--ink);font-size:18px}
+.apercu-trace{width:64px;height:48px;flex:none;border-radius:10px;background:var(--bleu);padding:4px}
+.apercu-trace path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+input[type=color]{width:54px;height:44px;border:1.5px solid var(--ligne);border-radius:10px;padding:3px;background:#fff}
+.case{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);min-height:44px;grid-column:1/-1}
+.case input{width:20px;height:20px;accent-color:var(--ink)}
+.ajouter{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px dashed #c9b9a2;border-radius:16px;background:none;font-weight:700;color:var(--ink);cursor:pointer}
+.ajouter:hover{background:#fff;border-color:var(--ink)}
+.actions{position:sticky;bottom:0;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px max(3vw,14px);background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid var(--ligne);z-index:5}
+.message{font-weight:600;padding:8px 14px;border-radius:10px}
+.message.ok{background:var(--vert);color:var(--ink)}
+.message.erreur{background:#fde7e5;color:var(--rouge)}
+@media(max-width:760px){.corps{grid-template-columns:1fr}.onglets{position:static;display:flex;overflow-x:auto;gap:6px}.onglets button{white-space:nowrap}.formulaire{grid-template-columns:1fr}.barre .qui{display:none}}

@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { LIENS, PROFIL } from '../donnees.js'
+import { useContenu } from '../contexte.js'
 import Ecrit from './Ecrit.jsx'
 
 const NOMS = { 'fa-github': 'GitHub', 'fa-linkedin': 'LinkedIn', 'fa-tiktok': 'TikTok', 'fa-instagram': 'Instagram' }
 
 export default function Contact() {
+  const { liens: LIENS, profil: PROFIL } = useContenu()
   const [copie, setCopie] = useState('')
   const copier = async () => {
     try { await navigator.clipboard.writeText(PROFIL.email); setCopie('Adresse copiée, à toi de jouer.') }
@@ -28,7 +29,7 @@ export default function Contact() {
             <p className="copie" aria-live="polite">{copie}</p>
             <div className="reseaux rv">
               {LIENS.map((l) => (
-                <a key={l.url} className="rond aimant" href={l.url} aria-label={NOMS[l.icone] || l.texte}>
+                <a key={l.url + l.texte} className="rond aimant" href={l.url} aria-label={NOMS[l.icone] || l.texte}>
                   <i className={'fa-brands ' + l.icone} aria-hidden="true"></i><span>{l.texte}</span>
                 </a>
               ))}

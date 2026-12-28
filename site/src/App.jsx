@@ -8,10 +8,13 @@ import YummaDev from './composants/YummaDev.jsx'
 import Contact from './composants/Contact.jsx'
 import BoutonHaut from './composants/BoutonHaut.jsx'
 import { activerInteractions } from './outils/interactions.js'
+import { useContenu } from './contexte.js'
 
 export default function App() {
   const [filtre, setFiltre] = useState('tous')
-  useEffect(() => activerInteractions(), [])
+  const contenu = useContenu()
+  // Rebranche les animations quand le contenu de l'administration arrive
+  useEffect(() => activerInteractions(), [contenu])
   return (
     <>
       <Navigation choisirFiltre={setFiltre} />

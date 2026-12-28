@@ -15,9 +15,12 @@ import '@fortawesome/fontawesome-free/css/regular.min.css'
 import '@fortawesome/fontawesome-free/css/brands.min.css'
 import './styles.css'
 import App from './App.jsx'
+import FournisseurContenu from './composants/FournisseurContenu.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <FournisseurContenu>
+      <App />
+    </FournisseurContenu>
   </StrictMode>,
 )

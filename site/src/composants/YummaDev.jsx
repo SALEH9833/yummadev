@@ -1,7 +1,8 @@
-import { CARTES } from '../donnees.js'
+import { useContenu } from '../contexte.js'
 import Ecrit from './Ecrit.jsx'
 
 export default function YummaDev() {
+  const { cartes: CARTES } = useContenu()
   return (
     <section id="yummadev">
       <div className="wrap">
@@ -11,8 +12,8 @@ export default function YummaDev() {
           <p className="rv">Ma marque de vidéos courtes : j'explique la cybersécurité et le développement web simplement, pour que chacun sache se protéger en ligne.</p>
         </div>
         <div className="postales">
-          {CARTES.map((c) => (
-            <article className="postale rv" key={c.titre}>
+          {CARTES.map((c, i) => (
+            <article className="postale rv" key={i + c.titre}>
               <h3>{c.titre}</h3>
               <p>{c.texte}</p>
               <div className="timbre" aria-hidden="true"><div style={{ background: c.couleur }}>Y</div></div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PROFIL } from '../donnees.js'
+import { useContenu } from '../contexte.js'
 import { allerVers } from '../outils/interactions.js'
 
 const SECTIONS = ['parcours', 'projets', 'yummadev', 'contact']
@@ -10,6 +10,7 @@ const MENU = [
 ]
 
 export default function Navigation({ choisirFiltre }) {
+  const { profil: PROFIL } = useContenu()
   const [ouvert, setOuvert] = useState(false)
   const [cache, setCache] = useState(false)
   const [compact, setCompact] = useState(false)
