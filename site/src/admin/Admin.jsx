@@ -3,8 +3,8 @@ import { SCHEMAS, verifier } from '../../../lib/schemas.js'
 import { DEFAUTS } from '../contexte.js'
 import Editeur from './Editeur.jsx'
 
-const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link' }
-const ORDRE = ['projets', 'etapes', 'savoirs', 'cartes', 'chiffres', 'liens', 'profil']
+const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check' }
+const ORDRE = ['projets', 'etapes', 'savoirs', 'experiences', 'formation', 'competences', 'cartes', 'chiffres', 'liens', 'profil']
 
 const dateLisible = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
 
