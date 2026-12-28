@@ -1,4 +1,5 @@
 import { CARTES } from '../donnees.js'
+import Ecrit from './Ecrit.jsx'
 
 export default function YummaDev() {
   return (
@@ -6,7 +7,7 @@ export default function YummaDev() {
       <div className="wrap">
         <div className="titre">
           <p className="note rv">en dehors des cours</p>
-          <h2 className="rv">YümmaDev</h2>
+          <h2><Ecrit>YümmaDev</Ecrit></h2>
           <p className="rv">Ma marque de vidéos courtes : j'explique la cybersécurité et le développement web simplement, pour que chacun sache se protéger en ligne.</p>
         </div>
         <div className="postales">

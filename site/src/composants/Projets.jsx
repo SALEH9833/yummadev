@@ -1,4 +1,5 @@
 import { PROJETS } from '../donnees.js'
+import Ecrit from './Ecrit.jsx'
 
 const PALETTE = [['#d6eea0', '#2e2118', '#6f9a3a'], ['#c3d4ea', '#1d3a66', '#2b4f86'], ['#ecdcc4', '#5b3a1c', '#b4601f'], ['#e2c8a6', '#4a2c12', '#8a5600'], ['#e3f2c6', '#3f5a1a', '#86b052'], ['#b9cde6', '#1d3a66', '#2b4f86']]
 const ANGLES = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg']
@@ -10,7 +11,7 @@ export default function Projets({ filtre, choisirFiltre }) {
       <div className="wrap">
         <div className="titre">
           <p className="note rv">mes projets</p>
-          <h2 className="rv">Rapporté du voyage</h2>
+          <h2><Ecrit>Rapporté du voyage</Ecrit></h2>
           <p className="rv">Douze projets publics, du réseau au web. <a href="https://github.com/SALEH9833">La suite est sur GitHub.</a></p>
         </div>
         <div className="filtres rv" role="group" aria-label="Filtrer les projets">
