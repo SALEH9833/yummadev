@@ -12,7 +12,6 @@ const MENU = [
 export default function Navigation({ choisirFiltre }) {
   const { profil: PROFIL } = useContenu()
   const [ouvert, setOuvert] = useState(false)
-  const [cache, setCache] = useState(false)
   const [compact, setCompact] = useState(false)
   const [actif, setActif] = useState(null)
   const [place, setPlace] = useState({ top: 0, left: 0 })
@@ -21,12 +20,9 @@ export default function Navigation({ choisirFiltre }) {
 
   // Barre collante : se cache en descendant, revient en remontant
   useEffect(() => {
-    let avant = scrollY
     const surDefilement = () => {
       const y = scrollY
       setCompact(y > 30)
-      setCache(y > avant && y > innerHeight * 0.7)
-      avant = y
       let ici = null
       SECTIONS.forEach((id) => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < innerHeight * 0.45) ici = id })
       setActif(ici)
@@ -56,7 +52,7 @@ export default function Navigation({ choisirFiltre }) {
 
   return (
     <>
-      <nav aria-label="Navigation" className={[cache && !ouvert ? 'cache' : '', compact ? 'compact' : ''].join(' ')}>
+      <nav aria-label="Navigation" className={compact ? 'compact' : ''}>
         <a className="logo" href="#accueil">{PROFIL.prenom}</a>
         <a href="#parcours" className={'masque' + (actif === 'parcours' ? ' actif' : '')}>Parcours</a>
         <button ref={bouton} aria-haspopup="true" aria-expanded={ouvert} aria-controls="menu" className={actif === 'projets' ? 'actif' : ''}

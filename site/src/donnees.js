@@ -7,8 +7,8 @@ export const PROFIL = {
   prenom: 'Saleh',
   email: 'contact@yummadev.com',
   cv: '/cv.pdf',
-  roles: 'Étudiant en cybersécurité · Développeur web · Créateur YümmaDev',
-  presentation: "Du Tchad au Maroc, je construis des applications web solides et j'apprends à protéger les réseaux qui les font tourner. Je cherche un stage de trois mois pour mettre tout ça au service d'une équipe.",
+  roles: 'Étudiant en cybersécurité · Applications web sécurisées · Futur pentesteur',
+  presentation: "Étudiant en cybersécurité à Safi, je conçois des applications web sécurisées dès la première ligne de code. Mon objectif : devenir pentesteur, pour aider les entreprises à trouver leurs failles avant les autres. Je cherche un stage de trois mois pour avancer vers ce métier.",
 }
 
 export const CHIFFRES = [

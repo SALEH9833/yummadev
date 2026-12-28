@@ -266,30 +266,6 @@ nav button[aria-expanded=true] i{rotate:180deg}
 @media(prefers-reduced-motion:reduce){.couvercle{transform:none}.autocollant{opacity:1;scale:1}.ecrit .mot{clip-path:none}.ecrit svg path{stroke-dashoffset:0}.escale .carte{opacity:1;translate:none}.chiffres b i{opacity:1;translate:none}}
 
 
-/* Projets : carrousel 3D */
-.barre-projets{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:10px}
-.barre-projets .filtres{margin-bottom:0}
-.filtres button i{margin-right:4px}
-.carrousel{position:relative}
-.scene3d{position:relative;perspective:1400px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;overflow:hidden;margin:0 calc(-1 * max(4vw,18px))}
-.scene3d:active{cursor:grabbing}
-.anneau{position:absolute;left:50%;top:30px;will-change:transform;width:var(--l);height:calc(var(--l) * 1.75);margin-left:calc(var(--l) / -2);transform-style:preserve-3d}
-.carte3d{position:absolute;inset:0;display:block;text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.carte3d .panneau{height:100%;box-shadow:0 30px 50px -30px #000c}
-.carte3d.devant .panneau{box-shadow:0 0 0 3px #d6eea0,0 40px 60px -30px #000c}
-.carte3d img,.carte3d svg{pointer-events:none}
-.sol{position:absolute;left:50%;bottom:0;width:70%;height:60px;translate:-50% 0;background:radial-gradient(closest-side,#0006,transparent);filter:blur(6px)}
-.commande3d{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:14px;align-items:center;max-width:760px;margin:8px auto 0}
-.commande3d>button{width:52px;height:52px;border-radius:50%;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;font-size:18px;cursor:pointer;transition:background .25s,color .25s}
-.commande3d>button:hover{background:#d6eea0;color:var(--ink)}
-.fiche{text-align:center;min-height:170px}
-.fiche h3{font:600 24px Figtree,sans-serif;color:#fff;letter-spacing:0;margin-bottom:6px}
-.fiche p{color:#d6e2f3;font-size:16px}
-.fiche .outils{color:#d6eea0;font-weight:600;font-size:14px;margin:8px 0 14px}
-.compteur{text-align:center;color:#9fb6d6;font-size:13px;margin-top:10px}
-@media(max-width:600px){.carte3d .panneau .acc{display:none}.carte3d .appareil{top:80px;scale:.78}.carte3d .chiffre{font-size:150px;bottom:-24px}.carte3d .panneau .nom{font-size:26px;padding:16px 14px 0}.commande3d{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}.commande3d>button{width:44px;height:44px}}
-
-
 /* Mon CV en bref */
 #cv{background:var(--paper)}
 .cv-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
