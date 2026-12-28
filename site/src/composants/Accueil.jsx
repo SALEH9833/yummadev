@@ -1,4 +1,6 @@
-import { CHIFFRES, PROFIL } from '../donnees.js'
+import { PROFIL } from '../donnees.js'
+import Chiffres from './Chiffres.jsx'
+import Ecrit from './Ecrit.jsx'
 
 export default function Accueil() {
   return (
@@ -6,7 +8,7 @@ export default function Accueil() {
       <div className="wrap">
         <div>
           <p className="note rv">salut, moi c'est</p>
-          <h1 className="rv">{PROFIL.prenom}</h1>
+          <h1><Ecrit>{PROFIL.prenom}</Ecrit></h1>
           <p className="phrase rv">Étudiant en <b>réseaux et cybersécurité</b> à Safi. Je construis des applications web et je protège les réseaux qui les font tourner.</p>
           <div className="actions rv">
             <a className="btn plein aimant" href="#projets"><i className="fa-solid fa-plane-departure" aria-hidden="true"></i>Voir mes projets</a>
@@ -30,14 +32,7 @@ export default function Accueil() {
         </div>
       </div>
       <div className="wrap bas">
-        <div className="chiffres">
-          {CHIFFRES.map((c) => (
-            <div className="rv" key={c.texte}>
-              <b data-n={typeof c.valeur === 'number' ? c.valeur : undefined}>{c.valeur}</b>
-              <span>{c.texte}</span>
-            </div>
-          ))}
-        </div>
+        <Chiffres />
       </div>
     </section>
   )

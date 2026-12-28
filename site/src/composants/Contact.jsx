@@ -1,33 +1,63 @@
+import { useState } from 'react'
 import { LIENS, PROFIL } from '../donnees.js'
+import Ecrit from './Ecrit.jsx'
+
+const NOMS = { 'fa-github': 'GitHub', 'fa-linkedin': 'LinkedIn', 'fa-tiktok': 'TikTok', 'fa-instagram': 'Instagram' }
 
 export default function Contact() {
+  const [copie, setCopie] = useState('')
+  const copier = async () => {
+    try { await navigator.clipboard.writeText(PROFIL.email); setCopie('Adresse copiée, à toi de jouer.') }
+    catch { setCopie(PROFIL.email) }
+    setTimeout(() => setCopie(''), 3000)
+  }
   return (
     <section id="contact">
-      <svg className="palmiers" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="currentColor">
-        <path d="M120 300 C130 220 140 170 160 120 L168 122 C152 175 146 225 142 300Z" />
-        <path d="M163 120 c-40-30-90-30-120-10 40-6 80 4 116 22zM163 120 c10-45 50-70 90-70-36 14-62 40-80 76zM163 120 c40-16 90-6 116 24-38-14-78-18-112-16zM163 120 c-20-40-60-56-96-50 34 8 64 28 88 58z" />
-        <path d="M1300 300 C1290 230 1275 180 1250 140 L1258 136 C1286 180 1300 230 1318 300Z" />
-        <path d="M1252 138 c40-28 90-26 118-4-40-4-80 8-114 28zM1252 138 c-14-44-52-66-92-64 36 12 64 36 84 70zM1252 138 c-42-12-90 0-114 32 36-16 76-22 110-20z" />
-      </svg>
       <div className="wrap">
-        <div className="billet rv">
-          <div className="gauche">
-            <div className="passager">
-              <img src="/saleh.webp" alt="" width="560" height="783" />
-              <div className="champ"><small>Passager</small><b>{PROFIL.nom}</b></div>
+        <div className="envol">
+          <div>
+            <p className="note rv">prochaine destination</p>
+            <h2><Ecrit>Ton équipe ?</Ecrit></h2>
+            <p className="appel rv">Je cherche un stage de trois mois en cybersécurité, en réseaux ou en développement web. Écris-moi, je réponds vite.</p>
+            <p className="dispo clair rv"><span></span>Disponible pour un stage de trois mois</p>
+            <div className="courrier rv">
+              <span className="adresse"><i className="fa-solid fa-envelope" aria-hidden="true"></i>{PROFIL.email}</span>
+              <a className="btn clair aimant" href={'mailto:' + PROFIL.email}><i className="fa-solid fa-paper-plane" aria-hidden="true"></i>Écrire</a>
+              <button className="btn contour aimant" onClick={copier}><i className="fa-regular fa-copy" aria-hidden="true"></i>Copier</button>
             </div>
-            <p className="note">prochaine destination ?</p>
-            <h2>Ton équipe</h2>
-            <div className="trajet">SAF<span></span><i className="fa-solid fa-plane" aria-hidden="true"></i><span></span>???</div>
-            <p className="appel">Je cherche un stage de trois mois en cybersécurité, en réseaux ou en développement web. Écris-moi, je réponds vite.</p>
-            <a className="btn plein aimant" href={'mailto:' + PROFIL.email}><i className="fa-solid fa-envelope" aria-hidden="true"></i>{PROFIL.email}</a>
+            <p className="copie" aria-live="polite">{copie}</p>
+            <div className="reseaux rv">
+              {LIENS.map((l) => (
+                <a key={l.url} className="rond aimant" href={l.url} aria-label={NOMS[l.icone] || l.texte}>
+                  <i className={'fa-brands ' + l.icone} aria-hidden="true"></i><span>{l.texte}</span>
+                </a>
+              ))}
+              <a className="rond aimant" href={PROFIL.cv} download="CV-Saleh-Mahamat-Saleh.pdf" aria-label="Télécharger mon CV">
+                <i className="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span>Mon CV</span>
+              </a>
+            </div>
           </div>
-          <div className="droite">
-            <p className="titre-billet">Carte d'embarquement de {PROFIL.nom}</p>
-            {LIENS.map((l) => (
-              <a key={l.url} className="lien aimant" href={l.url}><i className={'fa-brands ' + l.icone} aria-hidden="true"></i>{l.texte}</a>
-            ))}
-            <div className="barres" aria-hidden="true"></div>
+          <div className="ciel" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <circle className="orbite" cx="200" cy="200" r="170" />
+              <circle className="orbite" cx="200" cy="200" r="120" strokeDasharray="2 8" />
+              {[[60, 70], [330, 60], [360, 250], [40, 300], [250, 30], [150, 360]].map(([x, y], k) => (
+                <circle key={k} className="etoile" cx={x} cy={y} r="2" style={{ animationDelay: k * 0.5 + 's' }} />
+              ))}
+              <path id="decollage" className="chemin" d="M90 300 C 120 160, 260 120, 310 110" />
+              <circle className="halo" cx="90" cy="300" r="8" />
+              <circle className="point" cx="90" cy="300" r="7" />
+              <circle className="halo" cx="310" cy="110" r="8" style={{ animationDelay: '1.2s' }} />
+              <circle className="point" cx="310" cy="110" r="7" />
+              <text className="ville" x="70" y="338">SAF</text>
+              <text className="petit" x="58" y="356">Safi, Maroc</text>
+              <text className="ville" x="296" y="86">???</text>
+              <text className="petit" x="270" y="64">ton entreprise</text>
+              <g>
+                <path d="M0 -13 L3 -4 L14 1 L14 4 L3 2 L2 9 L6 12 L6 14 L0 12 L-6 14 L-6 12 L-2 9 L-3 2 L-14 4 L-14 1 L-3 -4 Z" fill="#ffd08a" transform="rotate(90) scale(1.3)" />
+                <animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .3 1"><mpath href="#decollage" /></animateMotion>
+              </g>
+            </svg>
           </div>
         </div>
         <footer><span>{PROFIL.prenom}</span>© {new Date().getFullYear()} {PROFIL.nom} · conçu par YümmaDev</footer>

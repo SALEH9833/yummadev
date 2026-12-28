@@ -43,3 +43,4 @@ Dossier de sortie : site/dist
 
 v1.0.0 : première version du portfolio (accueil avec photo animée, itinéraire, valise en 3D, projets, YümmaDev, contact).
 v1.0.1 : CV téléchargeable (version web sans numéro de téléphone) et vrai lien LinkedIn.
+v1.1.0 : la page bouge davantage. Les chiffres comptent et brillent, l'itinéraire se trace avec un avion au fil du défilement, les titres manuscrits s'écrivent sous les yeux, et le contact devient un ciel de nuit avec un avion qui décolle de Safi, un bouton pour copier l'adresse et des boutons ronds pour les réseaux.
