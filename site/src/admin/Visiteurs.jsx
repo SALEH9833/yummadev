@@ -1,12 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import Drapeau from './Drapeau.jsx'
+import { nomPays } from './pays.js'
 
 const PERIODES = [[7, '7 jours'], [30, '30 jours'], [90, '3 mois'], [365, '1 an']]
-let noms
-const nomPays = (code) => {
-  if (code === 'XX') return 'Inconnu'
-  try { noms ??= new Intl.DisplayNames(['fr'], { type: 'region' }); return noms.of(code) } catch { return code }
-}
-const drapeau = (code) => (/^[A-Z]{2}$/.test(code) && code !== 'XX' ? String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '🌍')
 const date = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
 
 function Barres({ lignes, total, cle }) {
@@ -16,7 +12,7 @@ function Barres({ lignes, total, cle }) {
     <ul className="barres">
       {lignes.map((l) => (
         <li key={cle(l)}>
-          <span className="lib">{drapeau(l.pays)} {l.region ? `${l.region}, ${nomPays(l.pays)}` : nomPays(l.pays)}</span>
+          <span className="lib"><Drapeau code={l.pays} /> {l.region ? `${l.region}, ${nomPays(l.pays)}` : nomPays(l.pays)}</span>
           <span className="jauge"><span style={{ width: `${(l.nombre / max) * 100}%` }}></span></span>
           <span className="val">{l.nombre}<small>{total ? ` · ${Math.round((l.nombre / total) * 100)} %` : ''}</small></span>
         </li>
@@ -29,6 +25,8 @@ export default function Visiteurs({ annoncer }) {
   const [jours, setJours] = useState(30)
   const [donnees, setDonnees] = useState(null)
   const [erreur, setErreur] = useState('')
+  const [pays, setPays] = useState('')
+  const [recherche, setRecherche] = useState('')
 
   useEffect(() => {
     let actif = true
@@ -47,14 +45,39 @@ export default function Visiteurs({ annoncer }) {
     annoncer('ok', 'Message et adresse effacés.')
   }
 
+  const filtres = useMemo(() => {
+    if (!donnees) return null
+    const q = recherche.trim().toLowerCase()
+    return {
+      regions: donnees.regions.filter((r) => !pays || r.pays === pays),
+      contacts: donnees.contacts.filter((c) => (!pays || c.pays === pays) && (!q || [c.nom, c.email, c.message, c.region].join(' ').toLowerCase().includes(q))),
+    }
+  }, [donnees, pays, recherche])
+
   if (erreur) return <p className="message erreur">{erreur}</p>
   if (!donnees) return <p className="vide">Chargement…</p>
   const lignesPays = donnees.pays
+  const exporter = () => {
+    const cel = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"'
+    const lignes = [['Date', 'Nom', 'E-mail', 'Pays', 'Région', 'Message'], ...filtres.contacts.map((c) => [c.cree, c.nom, c.email, nomPays(c.pays), c.region, c.message])]
+    const csv = '\ufeff' + lignes.map((l) => l.map(cel).join(';')).join('\r\n')
+    const a = document.createElement('a')
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)
+    a.download = 'messages-yummadev.csv'
+    a.click()
+  }
 
   return (
     <div className="visiteurs">
-      <div className="periodes" role="group" aria-label="Période">
-        {PERIODES.map(([j, nom]) => <button key={j} className={j === jours ? 'actif' : ''} aria-pressed={j === jours} onClick={() => setJours(j)}>{nom}</button>)}
+      <div className="barre-filtres">
+        <div className="periodes" role="group" aria-label="Période">
+          {PERIODES.map(([j, nom]) => <button key={j} className={j === jours ? 'actif' : ''} aria-pressed={j === jours} onClick={() => setJours(j)}>{nom}</button>)}
+        </div>
+        <select value={pays} onChange={(e) => setPays(e.target.value)} aria-label="Filtrer par pays">
+          <option value="">Tous les pays</option>
+          {lignesPays.map((p) => <option key={p.pays} value={p.pays}>{nomPays(p.pays)} ({p.nombre})</option>)}
+        </select>
+        <button className="bouton discret" onClick={exporter} disabled={!filtres.contacts.length}><i className="fa-solid fa-file-csv" aria-hidden="true"></i>Exporter les messages</button>
       </div>
       <div className="tuiles">
         <div className="tuile"><b>{donnees.total}</b><span>visites</span></div>
@@ -67,18 +90,20 @@ export default function Visiteurs({ annoncer }) {
       </section>
       <section className="carte-admin">
         <h2><i className="fa-solid fa-location-dot" aria-hidden="true"></i>Par région</h2>
-        <Barres lignes={donnees.regions} total={donnees.total} cle={(l) => l.pays + l.region} />
+        <Barres lignes={filtres.regions} total={donnees.total} cle={(l) => l.pays + l.region} />
       </section>
       <section className="carte-admin">
         <h2><i className="fa-solid fa-envelope-open-text" aria-hidden="true"></i>Messages laissés avec accord</h2>
+        {donnees.contacts.length > 0 && <span className="cherche"><i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Rechercher un nom, une adresse, un mot…" value={recherche} onChange={(e) => setRecherche(e.target.value)} aria-label="Rechercher dans les messages" /></span>}
+        {donnees.contacts.length > 0 && filtres.contacts.length === 0 && <p className="vide">Aucun message ne correspond.</p>}
         {donnees.contacts.length === 0 && <p className="vide">Aucun message pour le moment. Les visiteurs qui veulent être recontactés passent par le formulaire en bas du site.</p>}
         <ul className="messages">
-          {donnees.contacts.map((c) => (
+          {filtres.contacts.map((c) => (
             <li key={c.id}>
               <div className="tete-msg">
                 <b>{c.nom || 'Sans nom'}</b>
                 <span>{c.email}</span>
-                <span className="lieu">{drapeau(c.pays)} {c.region}, {nomPays(c.pays)}</span>
+                <span className="lieu"><Drapeau code={c.pays} /> {c.region}, {nomPays(c.pays)}</span>
                 <span className="quand">{date(c.cree)}</span>
               </div>
               <p>{c.message}</p>

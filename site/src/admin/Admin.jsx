@@ -4,10 +4,17 @@ import { DEFAUTS } from '../contexte.js'
 import Editeur from './Editeur.jsx'
 import Fichiers from './Fichiers.jsx'
 import Visiteurs from './Visiteurs.jsx'
+import Tableau from './Tableau.jsx'
 
-const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check', fichiers: 'fa-image', textes: 'fa-font', visiteurs: 'fa-earth-africa' }
-const SPECIAUX = { fichiers: { titre: 'Photo et CV' }, visiteurs: { titre: 'Visiteurs', aide: 'Audience anonyme par pays et par région, et messages laissés avec accord dans le formulaire de contact.' } }
-const ORDRE = ['visiteurs', 'fichiers', 'projets', 'etapes', 'savoirs', 'experiences', 'formation', 'competences', 'cartes', 'chiffres', 'liens', 'profil', 'textes']
+const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check', fichiers: 'fa-image', textes: 'fa-font', visiteurs: 'fa-earth-africa', tableau: 'fa-gauge-high' }
+const SPECIAUX = { tableau: { titre: 'Tableau de bord', aide: 'Ton site en un coup d\'œil : visites, messages et ce qu\'il reste à faire.' }, fichiers: { titre: 'Photo et CV' }, visiteurs: { titre: 'Visiteurs', aide: 'Audience anonyme par pays et par région, et messages laissés avec accord dans le formulaire de contact.' } }
+const GROUPES = [
+  ['Suivi', ['tableau', 'visiteurs']],
+  ['Contenu du site', ['projets', 'savoirs', 'etapes', 'cartes', 'chiffres', 'textes']],
+  ['CV', ['experiences', 'formation', 'competences', 'fichiers']],
+  ['Réglages', ['profil', 'liens']],
+]
+const ORDRE = GROUPES.flatMap(([, l]) => l)
 
 const dateLisible = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -16,7 +23,7 @@ export default function Admin() {
   const [moi, setMoi] = useState(null)
   const [contenu, setContenu] = useState(DEFAUTS)
   const [brouillon, setBrouillon] = useState(DEFAUTS)
-  const [onglet, setOnglet] = useState('projets')
+  const [onglet, setOnglet] = useState('tableau')
   const [message, setMessage] = useState(null)
   const [envoi, setEnvoi] = useState(false)
 
@@ -104,11 +111,16 @@ export default function Admin() {
       {!moi.base && <p className="alerte">La base de données n'est pas encore reliée au projet Cloudflare : tu peux regarder, mais pas enregistrer.</p>}
       <div className="corps">
         <nav className="onglets" aria-label="Parties du portfolio">
-          {ORDRE.map((k) => (
-            <button key={k} className={k === onglet ? 'actif' : ''} onClick={() => setOnglet(k)} aria-current={k === onglet ? 'page' : undefined}>
-              <i className={'fa-solid ' + ICONES[k]} aria-hidden="true"></i>{(SPECIAUX[k] || SCHEMAS[k]).titre}
-              {modifiees.includes(k) && <span className="point" title="Modifications non enregistrées"></span>}
-            </button>
+          {GROUPES.map(([nomGroupe, cles]) => (
+            <div key={nomGroupe} className="groupe">
+              <p className="nom-groupe">{nomGroupe}</p>
+              {cles.map((k) => (
+                <button key={k} className={k === onglet ? 'actif' : ''} onClick={() => setOnglet(k)} aria-current={k === onglet ? 'page' : undefined}>
+                  <i className={'fa-solid ' + ICONES[k]} aria-hidden="true"></i>{(SPECIAUX[k] || SCHEMAS[k]).titre}
+                  {modifiees.includes(k) && <span className="point" title="Modifications non enregistrées"></span>}
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
         <main className="zone">
@@ -119,10 +131,11 @@ export default function Admin() {
               {schema.aide && <p className="aide">{schema.aide}</p>}
             </div>
           </div>
+          {onglet === 'tableau' && <Tableau contenu={contenu} moi={moi} aller={setOnglet} />}
           {onglet === 'visiteurs' && <Visiteurs annoncer={annoncer} />}
-          {onglet === 'visiteurs' ? null : onglet === 'fichiers'
+          {onglet === 'visiteurs' || onglet === 'tableau' ? null : onglet === 'fichiers'
             ? <Fichiers versions={contenu.fichiers} base={moi.base} annoncer={annoncer} misAJour={(nom, v) => setContenu((c) => { const f = { ...(c.fichiers || {}) }; if (v) f[nom] = v; else delete f[nom]; return { ...c, fichiers: f } })} />
-            : <Editeur cle={onglet} schema={schema} valeur={brouillon[onglet]} changer={(v) => setBrouillon((b) => ({ ...b, [onglet]: v }))} />}
+            : <Editeur key={onglet} cle={onglet} schema={schema} annoncer={annoncer} valeur={brouillon[onglet]} changer={(v) => setBrouillon((b) => ({ ...b, [onglet]: v }))} />}
         </main>
       </div>
       {!SPECIAUX[onglet] && <footer className="actions">

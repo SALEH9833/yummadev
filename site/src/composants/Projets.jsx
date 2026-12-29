@@ -14,20 +14,24 @@ function Panneau({ p, i }) {
       {p.enLigne && <span className="enligne">EN LIGNE</span>}
       <p className="nom" style={{ color: encre }}>{p.nom}</p>
       <p className="acc" style={{ color: encre }}>{p.accroche}</p>
-      <div className="appareil" style={{ rotate: ANGLES[i % 4] }}>
-        <div className="ecran">
-          <div className="haut" style={{ background: ecran }}>
-            <svg viewBox="0 0 80 60" width="62" height="46" aria-hidden="true" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d={p.icone} /></svg>
-          </div>
-          <div className="lignes">
-            <span style={{ width: '80%', height: 7, background: '#2e2118', opacity: 0.8 }}></span>
-            <span style={{ width: '60%' }}></span>
-            <span style={{ height: 28, borderRadius: 7, background: panneau }}></span>
-            <span style={{ width: '70%' }}></span>
-            <span style={{ width: '55%', height: 22, borderRadius: 99, background: ecran }}></span>
+      {p.image ? (
+        <div className="capture" style={{ rotate: ANGLES[i % 4] }}><img src={p.image} alt={'Capture du projet ' + p.nom} loading="lazy" decoding="async" /></div>
+      ) : (
+        <div className="appareil" style={{ rotate: ANGLES[i % 4] }}>
+          <div className="ecran">
+            <div className="haut" style={{ background: ecran }}>
+              <svg viewBox="0 0 80 60" width="62" height="46" aria-hidden="true" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d={p.icone} /></svg>
+            </div>
+            <div className="lignes">
+              <span style={{ width: '80%', height: 7, background: '#2e2118', opacity: 0.8 }}></span>
+              <span style={{ width: '60%' }}></span>
+              <span style={{ height: 28, borderRadius: 7, background: panneau }}></span>
+              <span style={{ width: '70%' }}></span>
+              <span style={{ width: '55%', height: 22, borderRadius: 99, background: ecran }}></span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
       <span className="chiffre" aria-hidden="true">{i + 1}</span>
     </div>
   )

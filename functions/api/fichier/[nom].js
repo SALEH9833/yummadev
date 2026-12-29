@@ -1,11 +1,12 @@
-// GET /api/fichier/photo et /api/fichier/cv : le fichier envoyé depuis l'administration, sinon celui d'origine
-import { FICHIERS, lire } from '../../../lib/fichiers.js'
+// GET /api/fichier/photo, /api/fichier/cv et /api/fichier/projet-… : le fichier envoyé depuis l'administration, sinon celui d'origine
+import { definition, lire } from '../../../lib/fichiers.js'
 
 export async function onRequestGet({ env, params, request }) {
-  const def = FICHIERS[params.nom]
+  const def = definition(params.nom)
   if (!def) return new Response('Introuvable', { status: 404 })
   let ligne = null
   try { ligne = await lire(env.DB, params.nom) } catch { /* base indisponible : fichier d'origine */ }
+  if (!ligne && !def.origine) return new Response('Introuvable', { status: 404 })
   if (!ligne) return Response.redirect(new URL(def.origine, request.url), 302)
   const octets = ligne.donnees instanceof ArrayBuffer ? new Uint8Array(ligne.donnees) : Uint8Array.from(ligne.donnees)
   const entetes = {
