@@ -74,3 +74,5 @@ v1.5.0 : onglet Photo et CV dans l'administration pour remplacer la photo du sit
 v1.5.1 : vraie carte d'aperçu pour les partages de lien (og.jpg, 1200 x 630), photo par défaut en meilleure qualité.
 
 v1.6.0 : logo YD, polices simples pour les grands titres, rôles en étiquettes fixes, cartes projets avec technologies et liens GitHub, En ligne et Partager en haut, tous les textes modifiables dans l'administration, onglet Visiteurs (audience anonyme par pays et région, messages laissés avec accord), formulaire de contact et page Confidentialité.
+
+v1.6.1 : nom de la touche 3D affiché dans une étiquette sous les touches (plus de texte caché derrière), une seule touche à la fois sur téléphone, plus de points verts à côté de la disponibilité.

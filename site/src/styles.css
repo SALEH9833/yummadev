@@ -54,7 +54,6 @@ nav button[aria-expanded=true] i{rotate:180deg}
 #accueil .phrase{font-size:clamp(17px,1.8vw,20px);line-height:1.65;max-width:520px;color:#4a3a2c}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .dispo{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-weight:600;font-size:15px}
-.dispo i{color:#5aa34a}
 
 
 .portrait{position:relative;justify-self:center;width:min(100%,470px);aspect-ratio:460/560}
@@ -103,13 +102,13 @@ nav button[aria-expanded=true] i{rotate:180deg}
 #savoir{position:relative;overflow:hidden;background:var(--vert);text-align:center;padding:clamp(64px,8vw,96px) 0 clamp(48px,6vw,72px)}
 #savoir .tete h2{font-size:clamp(34px,5vw,56px)}
 #savoir .tete p:last-child{font-weight:600;margin-top:6px}
-.scene{position:relative;height:clamp(330px,52vh,480px);margin:10px 0 8px}
+.scene{position:relative;height:clamp(380px,56vh,520px);margin:10px 0 8px}
 #piste{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;z-index:1}
 #piste::-webkit-scrollbar{display:none}
 #piste.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
-#piste article{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center}
-#piste h3{font:800 clamp(64px,11vw,160px)/1 Gabarito,sans-serif;color:var(--paper);letter-spacing:-.04em;text-shadow:0 4px 0 #1d3a6614}
-#touches{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#piste article{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:end center;padding:0 16px 6px}
+#piste h3{position:relative;z-index:3;font:800 clamp(30px,5vw,60px)/1.05 Gabarito,sans-serif;color:var(--ink);letter-spacing:-.025em;background:#fffaf1;padding:8px 22px 10px;border-radius:16px;box-shadow:0 10px 26px -14px #1d3a6688;max-width:100%}
+#touches{position:absolute;inset:0 0 70px;width:100%;height:calc(100% - 70px);pointer-events:none;z-index:2}
 #desc{display:inline-block;min-height:3.4em;text-align:center;max-width:min(560px,92vw);font-size:clamp(16px,1.6vw,19px);font-weight:600;background:#fffaf1e6;padding:10px 18px;border-radius:14px;transition:opacity .25s}
 #ctl{display:flex;justify-content:center;gap:12px;margin-top:18px}
 #ctl button{height:52px;min-width:52px;padding:0 20px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:600 16px Figtree,sans-serif;cursor:pointer;position:relative;overflow:hidden}
