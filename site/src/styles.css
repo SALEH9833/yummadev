@@ -33,7 +33,14 @@ nav .logo img{width:32px;height:32px;border-radius:9px}
 nav .cv{background:var(--ink);color:#fff}nav .cv:hover{background:var(--bleu)}
 nav button i{font-size:11px;transition:rotate .25s}
 nav button[aria-expanded=true] i{rotate:180deg}
-@media(max-width:700px){nav .masque{display:none}nav a,nav button{padding:0 10px;font-size:14px}nav .logo{font-size:22px}}
+@media(max-width:700px){
+  nav{top:max(10px,env(safe-area-inset-top));width:calc(100% - 20px);max-width:460px;justify-content:space-between;padding:5px}
+  nav .masque{display:none}
+  nav a,nav button{padding:0 12px;font-size:15px}
+  nav .logo{padding:0 8px 0 5px;font-size:18px;min-width:0}
+  nav .logo .nom-logo{overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+}
+@media(max-width:430px){nav .logo .nom-logo{display:none}nav .logo{padding:0 4px}nav .logo img{width:36px;height:36px}}
 
 /* 7 Menu déroulant */
 #menu{position:fixed;z-index:31;width:240px;padding:8px;border-radius:18px;background:var(--paper);box-shadow:0 20px 50px #1d3a6640;opacity:0;translate:0 -8px;pointer-events:none;transition:opacity .22s,translate .22s}

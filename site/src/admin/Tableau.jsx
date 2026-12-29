@@ -27,7 +27,7 @@ function Courbe({ jours }) {
       })}
       <text x="0" y={H + 17} className="axe">{dateCourte(jours[0].jour)}</text>
       <text x={W} y={H + 17} className="axe" textAnchor="end">aujourd'hui</text>
-      <text x={W} y="12" className="axe" textAnchor="end">{max} max</text>
+      <text x="0" y="12" className="axe">{max} max</text>
     </svg>
   )
 }
