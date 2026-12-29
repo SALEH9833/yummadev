@@ -232,3 +232,25 @@ body{background:#f3f0ea}
   .actions .message{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.sidebar,.voile-menu{transition:none}}
+
+/* Onglet Trafic */
+.trafic{display:grid;gap:18px}
+.trafic .periodes button{display:inline-flex;align-items:center;gap:6px}
+.grille-trafic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ico-ligne{width:1.33em;text-align:center;color:#1d3a66;margin-right:4px}
+.reglage p{line-height:1.6;color:#4a3a2c}
+.variables{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.variables code{display:inline-block;padding:6px 10px;border-radius:8px;background:#eef2f7;color:#1d3a66;font:700 13.5px ui-monospace,Consolas,monospace}
+@media(max-width:900px){.grille-trafic{grid-template-columns:1fr}}
+
+
+/* Barres de répartition et filtres */
+.barres{list-style:none;display:grid;gap:8px}
+.barres li{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;align-items:center;gap:12px;font-size:14px}
+.barres .lib{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barres .val{font-weight:700;color:#1d3a66;font-variant-numeric:tabular-nums}
+.barres small{font-weight:500;color:#5b6b80}
+.barre-filtres{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.barre-filtres select,.filtre-liste select{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid #1d3a6626;background:#fff;font:600 14px Figtree,sans-serif;color:#1d3a66}
+.barre-filtres .bouton{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+.courbe{max-height:240px}
