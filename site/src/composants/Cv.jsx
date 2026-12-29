@@ -1,17 +1,18 @@
-import { useContenu, useFichier } from '../contexte.js'
+import { useContenu, useFichier, useTextes } from '../contexte.js'
 
 const ICONES = { 'Sécurité': 'fa-shield-halved', 'Réseaux et systèmes': 'fa-network-wired', 'Développement': 'fa-code', 'Données': 'fa-database', 'Langues': 'fa-language' }
 
 // Mon CV en bref : l'essentiel en un coup d'œil, et le PDF complet à télécharger
 export default function Cv() {
   const lienCv = useFichier('cv')
+  const T = useTextes()
   const { formation, experiences, competences } = useContenu()
   return (
     <section id="cv">
       <div className="wrap">
         <div className="titre">
-          <p className="note rv">en un coup d'œil</p>
-          <h2 className="rv">Mon CV en bref</h2>
+          <p className="note rv">{T.cvNote}</p>
+          <h2 className="rv">{T.cvTitre}</h2>
         </div>
         <div className="cv-grille">
           <div className="cv-col">
@@ -50,7 +51,7 @@ export default function Cv() {
         </div>
         <div className="cv-action rv">
           <p>Le CV complet, avec tous les projets et les modules suivis :</p>
-          <a className="btn plein aimant" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Télécharger le CV en PDF</a>
+          <a className="btn plein aimant" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-file-arrow-down" aria-hidden="true"></i>{T.cvBouton}</a>
         </div>
       </div>
     </section>

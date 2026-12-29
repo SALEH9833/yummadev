@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { useContenu, useFichier } from '../contexte.js'
+import { useContenu, useFichier, useTextes } from '../contexte.js'
+import Formulaire from './Formulaire.jsx'
 import Ecrit from './Ecrit.jsx'
 
-const NOMS = { 'fa-github': 'GitHub', 'fa-linkedin': 'LinkedIn', 'fa-tiktok': 'TikTok', 'fa-instagram': 'Instagram' }
+const NOMS = { 'fa-github': 'GitHub', 'fa-linkedin': 'LinkedIn', 'fa-tiktok': 'TikTok', 'fa-instagram': 'Instagram', 'fa-facebook': 'Facebook' }
 
 export default function Contact() {
   const lienCv = useFichier('cv')
   const { liens: LIENS, profil: PROFIL } = useContenu()
+  const T = useTextes()
   const [copie, setCopie] = useState('')
   const copier = async () => {
     try { await navigator.clipboard.writeText(PROFIL.email); setCopie('Adresse copiée, à toi de jouer.') }
@@ -18,10 +20,10 @@ export default function Contact() {
       <div className="wrap">
         <div className="envol">
           <div>
-            <p className="note rv">prochaine destination</p>
-            <h2><Ecrit>Ton équipe ?</Ecrit></h2>
-            <p className="appel rv">Je cherche un stage de trois mois en cybersécurité, en réseaux ou en développement web. Écris-moi, je réponds vite.</p>
-            <p className="dispo clair rv"><span></span>Disponible pour un stage de trois mois</p>
+            <p className="note rv">{T.contactNote}</p>
+            <h2><Ecrit>{T.contactTitre}</Ecrit></h2>
+            <p className="appel rv">{T.contactTexte}</p>
+            <p className="dispo clair rv"><i className="fa-solid fa-circle-check" aria-hidden="true"></i>{T.disponible}</p>
             <div className="courrier rv">
               <span className="adresse"><i className="fa-solid fa-envelope" aria-hidden="true"></i>{PROFIL.email}</span>
               <a className="btn clair aimant" href={'mailto:' + PROFIL.email}><i className="fa-solid fa-paper-plane" aria-hidden="true"></i>Écrire</a>
@@ -62,7 +64,12 @@ export default function Contact() {
             </svg>
           </div>
         </div>
-        <footer><span>{PROFIL.prenom}</span>© {new Date().getFullYear()} {PROFIL.nom} · conçu par YümmaDev</footer>
+        <Formulaire titre={T.formulaireTitre} />
+        <footer>
+          <img src="/logo-clair.svg" alt="" width="44" height="44" />
+          <span className="pied-nom">{PROFIL.nom}</span>
+          <span>© {new Date().getFullYear()} · {T.piedDePage} · <a href="/confidentialite">Confidentialité</a></span>
+        </footer>
       </div>
     </section>
   )

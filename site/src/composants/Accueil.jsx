@@ -1,4 +1,4 @@
-import { DEFAUTS, useContenu, useFichier } from '../contexte.js'
+import { DEFAUTS, useContenu, useFichier, useTextes } from '../contexte.js'
 import Chiffres from './Chiffres.jsx'
 import Ecrit from './Ecrit.jsx'
 import Roles from './Roles.jsx'
@@ -7,19 +7,20 @@ export default function Accueil() {
   const lienPhoto = useFichier('photo')
   const lienCv = useFichier('cv')
   const { profil: PROFIL } = useContenu()
+  const T = useTextes()
   return (
     <section id="accueil">
       <div className="wrap">
         <div>
-          <p className="note rv">salut, moi c'est</p>
+          <p className="note rv">{T.accueilNote}</p>
           <h1><Ecrit>{PROFIL.prenom}</Ecrit></h1>
           <Roles texte={PROFIL.roles || DEFAUTS.profil.roles} />
           <p className="phrase rv">{PROFIL.presentation || DEFAUTS.profil.presentation}</p>
           <div className="actions rv">
-            <a className="btn plein aimant" href="#projets"><i className="fa-solid fa-plane-departure" aria-hidden="true"></i>Voir mes projets</a>
-            <a className="btn vide aimant" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>Télécharger mon CV</a>
+            <a className="btn plein aimant" href="#projets"><i className="fa-solid fa-plane-departure" aria-hidden="true"></i>{T.boutonProjets}</a>
+            <a className="btn vide aimant" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>{T.boutonCv}</a>
           </div>
-          <p className="dispo rv"><span></span>Disponible pour un stage de trois mois</p>
+          <p className="dispo rv"><i className="fa-solid fa-circle-check" aria-hidden="true"></i>{T.disponible}</p>
         </div>
         <div className="portrait rv" id="portrait">
           <svg className="boucle" viewBox="0 0 460 560" aria-hidden="true">
@@ -32,8 +33,7 @@ export default function Accueil() {
           <div className="ovale a" data-p="-8"></div>
           <div className="ovale b" data-p="-8"></div>
           <div className="cadre" data-p="10"><img src={lienPhoto} alt={PROFIL.nom} width="560" height="707" /></div>
-          <div className="badge g" data-p="18"><div><b>3 000 km</b><span>de N'Djaména à Safi</span></div></div>
-          <div className="badge d" data-p="18"><div><b>ouvert aux stages</b><span>3 mois · cybersécurité</span></div></div>
+          <div className="badge d" data-p="18"><div><b>{T.badgeTitre}</b><span>{T.badgeTexte}</span></div></div>
         </div>
       </div>
       <div className="wrap bas">
