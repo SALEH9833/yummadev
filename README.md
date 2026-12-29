@@ -36,6 +36,8 @@ L'onglet Visiteurs de l'administration montre l'audience par pays et par région
 
 Une adresse e-mail n'est jamais déduite d'une visite. Elle n'arrive que si la personne remplit le formulaire de contact et coche la case d'accord. Les messages sont visibles dans le même onglet, avec un bouton pour répondre et un bouton pour les effacer. Ils sont effacés après 2 ans. Le formulaire a un champ piège et un délai minimum contre les robots, et une limite de 20 messages par heure.
 
+L'onglet Trafic affiche les statistiques Cloudflare Web Analytics du portfolio et du quiz (pays, appareils, systèmes, navigateurs, sources, pages). Il lit l'API GraphQL de Cloudflare avec les variables CF_API_TOKEN (secret, droit Account Analytics Read), CF_ACCOUNT_ID, CF_SITE_PORTFOLIO et CF_SITE_QUIZ. Le jeton reste sur le serveur.
+
 La page /confidentialite explique tout cela aux visiteurs (loi marocaine 09-08 et RGPD).
 
 Variables à définir dans Cloudflare Pages : ACCES_EQUIPE (le domaine de l'équipe Zero Trust, par exemple nom.cloudflareaccess.com), ACCES_AUD (l'identifiant Audience de l'application Access) et ADMIN_EMAIL. Liaison D1 : DB.
@@ -80,3 +82,5 @@ v1.6.1 : nom de la touche 3D affiché dans une étiquette sous les touches (plus
 v1.7.0 : touches 3D plus grandes qui tournent en boucle (après la dernière on revient à la première), nom de la touche sans cadre, tableau de bord dans l'administration (visites, messages, tâches, raccourcis), menu rangé par groupes, recherche et filtres, drapeaux des pays, export des messages en CSV, et images des projets à ajouter depuis l'administration.
 
 v1.8.0 : administration avec une vraie barre latérale (tiroir sur téléphone et tablette), fil d'Ariane, état des modifications, déconnexion automatique après 15 minutes sans activité avec une minute pour rester connecté, et en-tête du site corrigé sur téléphone.
+
+v1.9.0 : onglet Trafic dans l'administration avec les statistiques Cloudflare Web Analytics du portfolio et du quiz : visites, pages vues, pays, appareils, systèmes, navigateurs, sources et pages. Styles des barres et des filtres rétablis.

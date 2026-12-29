@@ -1,36 +1,11 @@
 import { useEffect, useState } from 'react'
 import { SCHEMAS } from '../../../lib/schemas.js'
 import Drapeau from './Drapeau.jsx'
+import Courbe from './Courbe.jsx'
+import { remplir } from './jours.js'
 import { nomPays } from './pays.js'
 
-const dateCourte = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 const dateLisible = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
-
-// Les 30 derniers jours, jour par jour (les jours sans visite valent 0)
-function trenteJours(parJour) {
-  const m = Object.fromEntries(parJour.map((j) => [j.jour, j.nombre]))
-  return Array.from({ length: 30 }, (_, k) => {
-    const d = new Date(Date.now() - (29 - k) * 864e5).toISOString().slice(0, 10)
-    return { jour: d, nombre: m[d] || 0 }
-  })
-}
-
-function Courbe({ jours }) {
-  const max = Math.max(1, ...jours.map((j) => j.nombre))
-  const W = 600, H = 150, l = W / jours.length
-  return (
-    <svg className="courbe" viewBox={`0 0 ${W} ${H + 22}`} role="img" aria-label="Visites par jour sur 30 jours">
-      {[0.5, 1].map((f) => <line key={f} x1="0" x2={W} y1={H - H * f} y2={H - H * f} className="grille-ligne" />)}
-      {jours.map((j, k) => {
-        const h = Math.max(j.nombre ? 4 : 1.5, (j.nombre / max) * (H - 8))
-        return <rect key={j.jour} x={k * l + l * 0.18} y={H - h} width={l * 0.64} height={h} rx="3" className={j.nombre ? 'barre-jour' : 'barre-vide'}><title>{dateCourte(j.jour)} : {j.nombre} visite{j.nombre > 1 ? 's' : ''}</title></rect>
-      })}
-      <text x="0" y={H + 17} className="axe">{dateCourte(jours[0].jour)}</text>
-      <text x={W} y={H + 17} className="axe" textAnchor="end">aujourd'hui</text>
-      <text x="0" y="12" className="axe">{max} max</text>
-    </svg>
-  )
-}
 
 export default function Tableau({ contenu, moi, aller }) {
   const [stats, setStats] = useState(null)
@@ -40,7 +15,7 @@ export default function Tableau({ contenu, moi, aller }) {
     return () => { actif = false }
   }, [])
 
-  const jours = stats ? trenteJours(stats.parJour) : []
+  const jours = stats ? remplir(stats.parJour) : []
   const semaine = jours.slice(-7).reduce((a, j) => a + j.nombre, 0)
   const avant = jours.slice(-14, -7).reduce((a, j) => a + j.nombre, 0)
   const evolution = avant ? Math.round(((semaine - avant) / avant) * 100) : null

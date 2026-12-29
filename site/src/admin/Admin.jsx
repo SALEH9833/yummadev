@@ -6,11 +6,12 @@ import Fichiers from './Fichiers.jsx'
 import Visiteurs from './Visiteurs.jsx'
 import Tableau from './Tableau.jsx'
 import Session from './Session.jsx'
+import Trafic from './Trafic.jsx'
 
-const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check', fichiers: 'fa-image', textes: 'fa-font', visiteurs: 'fa-earth-africa', tableau: 'fa-gauge-high' }
-const SPECIAUX = { tableau: { titre: 'Tableau de bord', aide: 'Ton site en un coup d\'œil : visites, messages et ce qu\'il reste à faire.' }, fichiers: { titre: 'Photo et CV' }, visiteurs: { titre: 'Visiteurs', aide: 'Audience anonyme par pays et par région, et messages laissés avec accord dans le formulaire de contact.' } }
+const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check', fichiers: 'fa-image', textes: 'fa-font', visiteurs: 'fa-earth-africa', tableau: 'fa-gauge-high', trafic: 'fa-chart-pie' }
+const SPECIAUX = { trafic: { titre: 'Trafic', aide: 'Le trafic Cloudflare de ton portfolio et de ton quiz : pays, appareils, systèmes, navigateurs, sources et pages.' }, tableau: { titre: 'Tableau de bord', aide: 'Ton site en un coup d\'œil : visites, messages et ce qu\'il reste à faire.' }, fichiers: { titre: 'Photo et CV' }, visiteurs: { titre: 'Visiteurs', aide: 'Audience anonyme par pays et par région, et messages laissés avec accord dans le formulaire de contact.' } }
 const GROUPES = [
-  ['Suivi', ['tableau', 'visiteurs']],
+  ['Suivi', ['tableau', 'trafic', 'visiteurs']],
   ['Contenu du site', ['projets', 'savoirs', 'etapes', 'cartes', 'chiffres', 'textes']],
   ['CV', ['experiences', 'formation', 'competences', 'fichiers']],
   ['Réglages', ['profil', 'liens']],
@@ -163,7 +164,8 @@ export default function Admin() {
           </div>
           {onglet === 'tableau' && <Tableau contenu={contenu} moi={moi} aller={aller} />}
           {onglet === 'visiteurs' && <Visiteurs annoncer={annoncer} />}
-          {onglet === 'visiteurs' || onglet === 'tableau' ? null : onglet === 'fichiers'
+          {onglet === 'trafic' && <Trafic />}
+          {onglet === 'visiteurs' || onglet === 'tableau' || onglet === 'trafic' ? null : onglet === 'fichiers'
             ? <Fichiers versions={contenu.fichiers} base={moi.base} annoncer={annoncer} misAJour={(nom, v) => setContenu((c) => { const f = { ...(c.fichiers || {}) }; if (v) f[nom] = v; else delete f[nom]; return { ...c, fichiers: f } })} />
             : <Editeur key={onglet} cle={onglet} schema={schema} annoncer={annoncer} valeur={brouillon[onglet]} changer={(v) => setBrouillon((b) => ({ ...b, [onglet]: v }))} />}
         </main>
