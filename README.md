@@ -28,7 +28,7 @@ Le contenu modifié dans l'administration est enregistré dans une base Cloudfla
 
 La page /admin et l'API /api/admin sont protégées par Cloudflare Access : seule l'adresse e-mail autorisée reçoit un code de connexion. L'API revérifie en plus le jeton signé par Access (signature, audience, émetteur, expiration, e-mail) et refuse tout si la configuration est incomplète. Chaque modification est validée côté serveur (longueurs, adresses en https, formats) avant d'être enregistrée.
 
-La photo et le CV envoyés depuis l'administration sont rangés dans la même base, et servis par /api/fichier/photo et /api/fichier/cv. Leur type est vérifié à partir des premiers octets du fichier, pas de son nom.
+La photo et le CV envoyés depuis l'administration sont rangés dans la même base, et servis par /api/fichier/photo et /api/fichier/cv. Leur type est vérifié à partir des premiers octets du fichier, pas de son nom. Chaque projet peut aussi recevoir une capture d'écran depuis l'onglet Projets : elle est réduite et convertie en WebP dans le navigateur, puis servie par /api/fichier/projet-nom. Sans image, le dessin du téléphone reste affiché.
 
 ## Visiteurs et vie privée
 
@@ -76,3 +76,5 @@ v1.5.1 : vraie carte d'aperçu pour les partages de lien (og.jpg, 1200 x 630), p
 v1.6.0 : logo YD, polices simples pour les grands titres, rôles en étiquettes fixes, cartes projets avec technologies et liens GitHub, En ligne et Partager en haut, tous les textes modifiables dans l'administration, onglet Visiteurs (audience anonyme par pays et région, messages laissés avec accord), formulaire de contact et page Confidentialité.
 
 v1.6.1 : nom de la touche 3D affiché dans une étiquette sous les touches (plus de texte caché derrière), une seule touche à la fois sur téléphone, plus de points verts à côté de la disponibilité.
+
+v1.7.0 : touches 3D plus grandes qui tournent en boucle (après la dernière on revient à la première), nom de la touche sans cadre, tableau de bord dans l'administration (visites, messages, tâches, raccourcis), menu rangé par groupes, recherche et filtres, drapeaux des pays, export des messages en CSV, et images des projets à ajouter depuis l'administration.

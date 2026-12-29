@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useContenu, useTextes } from '../contexte.js'
 
-const borne = (x, a, b) => Math.min(b, Math.max(a, x))
 // Fond de la section : la couleur de la touche, très éclaircie
 const pastel = (h) => { const ok = /^#[0-9a-f]{6}$/i.test(h || ''); const n = ok ? parseInt(h.slice(1), 16) : 0x2b4f86; return [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * 0.78)) }
 
@@ -15,53 +14,79 @@ export default function Valise() {
   const piste = useRef(null)
   const toile = useRef(null)
   const tours = useRef(Array(12).fill(0))
+  // x : position affichée (sans fin, elle peut dépasser N ou être négative), cible : touche visée
+  const etat = useRef({ x: 0, cible: 0, drag: null, anim: 0 })
   const [ici, setIci] = useState(0)
 
-  const position = () => { const p = piste.current; return p ? p.scrollLeft / (p.clientWidth || 1) : 0 }
+  const tour = (v) => ((v % N) + N) % N
+  const position = () => etat.current.x
   const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-  const aller = (d) => {
-    const n = N, p = piste.current
-    const i = (Math.round(position()) + d + n) % n
-    p.scrollTo({ left: i * p.clientWidth, behavior: calme() ? 'auto' : 'smooth' })
-  }
-  const tourner = () => { tours.current[borne(Math.round(position()), 0, N - 1)] += Math.PI * 2 }
 
-  // Couleur du fond et texte selon la touche affichée
-  useEffect(() => {
-    const p = piste.current, n = N
-    const peindre = () => {
-      const x = borne(position(), 0, n - 1)
-      if (n < 2 || !FONDS[1]) { if (FONDS[0]) section.current.style.background = `rgb(${FONDS[0]})`; setIci(0); return }
-      const i = Math.min(n - 2, x | 0), f = x - i
-      section.current.style.background = `rgb(${FONDS[i].map((v, k) => Math.round(v + (FONDS[i + 1][k] - v) * f))})`
-      setIci(Math.round(x))
+  // Couleur du fond et touche affichée, recalculées à chaque image pendant un mouvement
+  const peindre = () => {
+    const x = tour(etat.current.x), i = Math.floor(x) % N, j = (i + 1) % N, f = x - Math.floor(x)
+    const A = FONDS[i], B = FONDS[j] || A
+    if (A && section.current) section.current.style.background = `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * f))})`
+    setIci(tour(Math.round(etat.current.x)))
+  }
+  const peindreRef = useRef(peindre)
+  useEffect(() => { peindreRef.current = peindre })
+
+  const animer = () => {
+    const e = etat.current
+    if (e.anim) return
+    const pas = () => {
+      const w = piste.current?.clientWidth || 1
+      const but = e.drag ? e.drag.base - (e.drag.dx / w) * 1.2 : e.cible
+      e.x = calme() ? but : e.x + (but - e.x) * 0.16
+      if (!e.drag && Math.abs(but - e.x) < 0.0005) e.x = but
+      peindreRef.current()
+      e.anim = e.drag || e.x !== but ? requestAnimationFrame(pas) : 0
     }
-    p.addEventListener('scroll', peindre, { passive: true })
-    const id = requestAnimationFrame(peindre)
-    return () => { p.removeEventListener('scroll', peindre); cancelAnimationFrame(id) }
+    e.anim = requestAnimationFrame(pas)
+  }
+  const aller = (d) => { etat.current.cible = Math.round(etat.current.cible) + d; animer() }
+  const tourner = () => { tours.current[tour(Math.round(etat.current.x))] += Math.PI * 2 }
+
+  useEffect(() => {
+    const e = etat.current
+    const id = requestAnimationFrame(() => peindreRef.current())
+    return () => { cancelAnimationFrame(id); cancelAnimationFrame(e.anim); e.anim = 0 }
   }, [N, FONDS])
 
-  // Glisser à la souris
+  // Glisser au doigt ou à la souris : à la fin on repart au début, sans jamais s'arrêter
   useEffect(() => {
-    const p = piste.current
-    let g = null
-    const bas = (e) => { if (e.pointerType === 'mouse') g = { x: e.clientX, s: p.scrollLeft, m: false } }
-    const bouge = (e) => { if (!g) return; const d = e.clientX - g.x; if (Math.abs(d) > 4) { g.m = true; p.classList.add('drag'); p.scrollLeft = g.s - d * 1.3 } }
-    const haut = () => {
-      if (!g) return
-      const w = p.clientWidth, i0 = Math.round(g.s / w), d = p.scrollLeft - g.s
-      if (g.m) {
-        const i = borne(i0 + (Math.abs(d) > w * 0.1 ? Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / w)) : 0), 0, N - 1)
-        p.scrollTo({ left: i * w, behavior: 'smooth' })
-        setTimeout(() => p.classList.remove('drag'), 500)
-      }
-      g = null
+    const p = piste.current, e = etat.current
+    const bas = (ev) => {
+      if (ev.button > 0) return
+      e.drag = { x0: ev.clientX, y0: ev.clientY, dx: 0, base: e.cible, bouge: false, id: ev.pointerId }
+      animer()
+    }
+    const bouge = (ev) => {
+      const g = e.drag
+      if (!g || ev.pointerId !== g.id) return
+      g.dx = ev.clientX - g.x0
+      if (!g.bouge && Math.abs(g.dx) > 6 && Math.abs(g.dx) > Math.abs(ev.clientY - g.y0)) { g.bouge = true; p.classList.add('drag'); p.setPointerCapture?.(ev.pointerId) }
+      if (!g.bouge) g.dx = 0
+    }
+    const haut = (ev) => {
+      const g = e.drag
+      if (!g || ev.pointerId !== g.id) return
+      e.drag = null
+      p.classList.remove('drag')
+      if (g.bouge) {
+        const w = p.clientWidth || 1, depl = (-g.dx / w) * 1.2
+        const pas = Math.abs(depl) > 0.08 ? Math.sign(depl) * Math.max(1, Math.round(Math.abs(depl))) : 0
+        e.cible = g.base + pas
+      } else if (ev.type === 'pointerup') tourner()
+      animer()
     }
     p.addEventListener('pointerdown', bas)
     addEventListener('pointermove', bouge)
     addEventListener('pointerup', haut)
-    return () => { p.removeEventListener('pointerdown', bas); removeEventListener('pointermove', bouge); removeEventListener('pointerup', haut) }
-  }, [N])
+    addEventListener('pointercancel', haut)
+    return () => { p.removeEventListener('pointerdown', bas); removeEventListener('pointermove', bouge); removeEventListener('pointerup', haut); removeEventListener('pointercancel', haut) }
+  }, [N]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Les touches 3D, chargées seulement quand la valise approche de l'écran (refaites si les compétences changent)
   const savoirsRef = useRef(SAVOIRS)
@@ -89,14 +114,15 @@ export default function Valise() {
     <section id="savoir" ref={section} aria-label="Ce que je sais faire">
       <div className="wrap tete"><h2>{T.valiseTitre}</h2><p>{T.valiseAide}</p></div>
       <div className="scene">
-        <div id="piste" ref={piste} tabIndex="0" aria-label="Carrousel des savoir-faire"
-          onKeyDown={(e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); aller(e.key === 'ArrowRight' ? 1 : -1) } }}
-          onClick={() => { if (!piste.current.classList.contains('drag')) tourner() }}>
-          {SAVOIRS.map((s, i) => <article key={i + s.nom}><h3>{s.nom}</h3></article>)}
-        </div>
+        <div id="piste" ref={piste} tabIndex="0" role="group" aria-roledescription="carrousel" aria-label="Savoir-faire : flèches gauche et droite pour changer"
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); aller(e.key === 'ArrowRight' ? 1 : -1) }
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tourner() }
+          }}></div>
         <canvas id="touches" ref={toile} aria-hidden="true"></canvas>
       </div>
       <div className="wrap">
+        <h3 id="nom-touche" key={ici}>{SAVOIRS[ici]?.nom}</h3>
         <div id="desc" aria-live="polite">
           <p>{SAVOIRS[ici]?.texte}</p>
           {SAVOIRS[ici]?.outils && <ul className="puces">{String(SAVOIRS[ici].outils).split('·').map((o) => o.trim()).filter(Boolean).map((o) => <li key={o}>{o}</li>)}</ul>}
