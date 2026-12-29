@@ -1,15 +1,16 @@
-import { useContenu } from '../contexte.js'
+import { useContenu, useTextes } from '../contexte.js'
 import Ecrit from './Ecrit.jsx'
 
 export default function YummaDev() {
   const { cartes: CARTES } = useContenu()
+  const T = useTextes()
   return (
     <section id="yummadev">
       <div className="wrap">
         <div className="titre">
-          <p className="note rv">en dehors des cours</p>
-          <h2><Ecrit>YümmaDev</Ecrit></h2>
-          <p className="rv">Ma marque de vidéos courtes : j'explique la cybersécurité et le développement web simplement, pour que chacun sache se protéger en ligne.</p>
+          <p className="note rv">{T.yummaNote}</p>
+          <h2><Ecrit>{T.yummaTitre}</Ecrit></h2>
+          <p className="rv">{T.yummaIntro}</p>
         </div>
         <div className="postales">
           {CARTES.map((c, i) => (
@@ -21,7 +22,7 @@ export default function YummaDev() {
             </article>
           ))}
         </div>
-        <a className="btn plein tiktok aimant rv" href="https://www.tiktok.com/@yummadev"><i className="fa-brands fa-tiktok" aria-hidden="true"></i>Voir les vidéos @yummadev</a>
+        <a className="btn plein tiktok aimant rv" href="https://www.tiktok.com/@yummadev"><i className="fa-brands fa-tiktok" aria-hidden="true"></i>{T.yummaBouton}</a>
       </div>
     </section>
   )

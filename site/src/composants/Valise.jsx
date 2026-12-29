@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useContenu } from '../contexte.js'
+import { useContenu, useTextes } from '../contexte.js'
 
 const borne = (x, a, b) => Math.min(b, Math.max(a, x))
 // Fond de la section : la couleur de la touche, très éclaircie
@@ -7,6 +7,7 @@ const pastel = (h) => { const ok = /^#[0-9a-f]{6}$/i.test(h || ''); const n = ok
 
 export default function Valise() {
   const { savoirs: SAVOIRS } = useContenu()
+  const T = useTextes()
   const N = Math.max(1, SAVOIRS.length)
   const FONDS = useMemo(() => SAVOIRS.map((s) => pastel(s.couleur)), [SAVOIRS])
   const cle3d = SAVOIRS.map((s) => (s.icone || '') + (s.couleur || '')).join('|')
@@ -86,7 +87,7 @@ export default function Valise() {
 
   return (
     <section id="savoir" ref={section} aria-label="Ce que je sais faire">
-      <div className="wrap tete"><p className="note">dans ma valise</p><h2>Ce que je sais faire</h2><p>glisse ou tape sur une touche</p></div>
+      <div className="wrap tete"><h2>{T.valiseTitre}</h2><p>{T.valiseAide}</p></div>
       <div className="scene">
         <div id="piste" ref={piste} tabIndex="0" aria-label="Carrousel des savoir-faire"
           onKeyDown={(e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); aller(e.key === 'ArrowRight' ? 1 : -1) } }}

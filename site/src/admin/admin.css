@@ -14,7 +14,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bouton.discret:hover:not(:disabled){background:var(--vert)}
 .admin{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr auto}
 .barre{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px max(3vw,14px);background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
-.barre .logo{font:400 28px Yellowtail,cursive}
+.barre .logo{font:800 20px Gabarito,sans-serif;letter-spacing:-.01em}
 .barre .titre-barre{font-weight:700;opacity:.8}
 .barre a,.barre .qui{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;min-height:40px;padding:0 10px;border-radius:99px}
 .barre a:hover{background:#ffffff1f}
@@ -80,3 +80,34 @@ input[type=color]{width:54px;height:44px;border:1.5px solid var(--ligne);border-
 .choisir{justify-self:start;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fichier-actions{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:760px){.carte-fichier{grid-template-columns:1fr}}
+
+/* Onglet Visiteurs */
+.barre .logo{display:inline-flex;align-items:center;gap:8px}
+.barre .logo img{border-radius:8px}
+.visiteurs{display:grid;gap:18px}
+.periodes{display:flex;flex-wrap:wrap;gap:8px}
+.periodes button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid #1d3a6633;background:#fff;font:600 14px Figtree,sans-serif;color:#1d3a66;cursor:pointer}
+.periodes button.actif{background:#1d3a66;color:#fff;border-color:#1d3a66}
+.tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tuile{background:#fff;border:1px solid #1d3a6620;border-radius:16px;padding:16px}
+.tuile b{display:block;font:800 30px Gabarito,sans-serif;color:#1d3a66}
+.tuile span{font-size:14px;color:#5b6b80}
+.carte-admin{background:#fff;border:1px solid #1d3a6620;border-radius:16px;padding:18px}
+.carte-admin h2{display:flex;align-items:center;gap:9px;font:800 18px Gabarito,sans-serif;color:#1d3a66;margin-bottom:12px}
+.barres{list-style:none;display:grid;gap:8px}
+.barres li{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;align-items:center;gap:12px;font-size:14px}
+.barres .lib{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jauge{height:10px;border-radius:99px;background:#eef2f7;overflow:hidden}
+.jauge span{display:block;height:100%;border-radius:99px;background:#86b052}
+.barres .val{font-weight:700;color:#1d3a66;font-variant-numeric:tabular-nums}
+.barres small{font-weight:500;color:#5b6b80}
+.messages{list-style:none;display:grid;gap:12px}
+.messages li{border:1px solid #1d3a6620;border-radius:12px;padding:14px}
+.tete-msg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:#5b6b80}
+.tete-msg b{color:#1d3a66;font-size:15px}
+.messages p{margin:8px 0 12px;white-space:pre-wrap;line-height:1.5}
+.actions-msg{display:flex;gap:8px}
+.actions-msg .bouton{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.vide{color:#5b6b80}
+.note-legale{font-size:13px;color:#5b6b80;line-height:1.5}
+@media(max-width:600px){.tuiles{grid-template-columns:1fr 1fr 1fr}.barres li{grid-template-columns:1fr auto}.barres .jauge{grid-column:1/-1;grid-row:2}}

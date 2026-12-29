@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { useContenu } from '../contexte.js'
+import { useContenu, useTextes } from '../contexte.js'
 
 // La ligne se remplit et l'avion avance au fil du défilement ; chaque escale s'allume quand il l'atteint
 const calme = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function Itineraire() {
   const { etapes: ETAPES } = useContenu()
+  const T = useTextes()
   const ligne = useRef(null)
   const [p, setP] = useState(calme ? 1 : 0)
 
@@ -29,7 +30,7 @@ export default function Itineraire() {
   return (
     <section id="parcours">
       <div className="wrap">
-        <div className="titre"><p className="note rv">mon itinéraire</p><h2 className="rv">Du Tchad au Maroc</h2></div>
+        <div className="titre"><p className="note rv">{T.parcoursNote}</p><h2 className="rv">{T.parcoursTitre}</h2></div>
         <div className="escales" ref={ligne} style={{ '--p': p }}>
           <span className="trace" aria-hidden="true"></span>
           <i className="fa-solid fa-plane avionTrace" aria-hidden="true"></i>

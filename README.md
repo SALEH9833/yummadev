@@ -24,11 +24,19 @@ site/admin.html et site/src/admin : la page d'administration, sur yummadev.com/a
 
 ## Administration
 
-Le contenu modifié dans l'administration est enregistré dans une base Cloudflare D1 (une ligne par partie : projets, parcours, valise, expériences, formation, compétences, YümmaDev, chiffres, liens, profil). Si une partie n'a jamais été modifiée, le site affiche les valeurs de site/src/donnees.js.
+Le contenu modifié dans l'administration est enregistré dans une base Cloudflare D1 (une ligne par partie : projets, parcours, valise, expériences, formation, compétences, YümmaDev, chiffres, liens, profil, textes). L'onglet Textes permet de changer tous les titres, boutons et introductions du site. Si une partie n'a jamais été modifiée, le site affiche les valeurs de site/src/donnees.js.
 
 La page /admin et l'API /api/admin sont protégées par Cloudflare Access : seule l'adresse e-mail autorisée reçoit un code de connexion. L'API revérifie en plus le jeton signé par Access (signature, audience, émetteur, expiration, e-mail) et refuse tout si la configuration est incomplète. Chaque modification est validée côté serveur (longueurs, adresses en https, formats) avant d'être enregistrée.
 
 La photo et le CV envoyés depuis l'administration sont rangés dans la même base, et servis par /api/fichier/photo et /api/fichier/cv. Leur type est vérifié à partir des premiers octets du fichier, pas de son nom.
+
+## Visiteurs et vie privée
+
+L'onglet Visiteurs de l'administration montre l'audience par pays et par région. Le site ne garde qu'un compteur par jour, pays et région (fourni par Cloudflare au moment de la visite) : aucune adresse IP, aucun cookie, aucune empreinte. Les visites ne sont pas comptées quand le navigateur demande de ne pas être suivi (Do Not Track ou Global Privacy Control). Les compteurs sont effacés après 13 mois.
+
+Une adresse e-mail n'est jamais déduite d'une visite. Elle n'arrive que si la personne remplit le formulaire de contact et coche la case d'accord. Les messages sont visibles dans le même onglet, avec un bouton pour répondre et un bouton pour les effacer. Ils sont effacés après 2 ans. Le formulaire a un champ piège et un délai minimum contre les robots, et une limite de 20 messages par heure.
+
+La page /confidentialite explique tout cela aux visiteurs (loi marocaine 09-08 et RGPD).
 
 Variables à définir dans Cloudflare Pages : ACCES_EQUIPE (le domaine de l'équipe Zero Trust, par exemple nom.cloudflareaccess.com), ACCES_AUD (l'identifiant Audience de l'application Access) et ADMIN_EMAIL. Liaison D1 : DB.
 
@@ -64,3 +72,5 @@ v1.3.1 : CV d'une page, barre du haut toujours visible, projets en grille avec i
 v1.4.0 : retour des touches de clavier en 3D dans la valise, une par compétence, avec l'icône et la couleur choisies dans l'administration (jusqu'à 12). Les outils de chaque compétence s'affichent sous la touche. Les compétences du CV en bref sont rangées en cartes.
 v1.5.0 : onglet Photo et CV dans l'administration pour remplacer la photo du site et le CV téléchargeable (vérification du vrai type de fichier, taille limitée, retour possible à l'original). Retour de la première photo par défaut.
 v1.5.1 : vraie carte d'aperçu pour les partages de lien (og.jpg, 1200 x 630), photo par défaut en meilleure qualité.
+
+v1.6.0 : logo YD, polices simples pour les grands titres, rôles en étiquettes fixes, cartes projets avec technologies et liens GitHub, En ligne et Partager en haut, tous les textes modifiables dans l'administration, onglet Visiteurs (audience anonyme par pays et région, messages laissés avec accord), formulaire de contact et page Confidentialité.

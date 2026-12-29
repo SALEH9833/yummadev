@@ -7,8 +7,8 @@ export const PROFIL = {
   prenom: 'Saleh',
   email: 'contact@yummadev.com',
   cv: '/cv.pdf',
-  roles: 'Étudiant en cybersécurité · Applications web sécurisées · Futur pentesteur',
-  presentation: "Étudiant en cybersécurité à Safi, je conçois des applications web sécurisées dès la première ligne de code. Mon objectif : devenir pentesteur, pour aider les entreprises à trouver leurs failles avant les autres. Je cherche un stage de trois mois pour avancer vers ce métier.",
+  roles: "Étudiant en cybersécurité · Applications web sécurisées · Futur testeur d'intrusion",
+  presentation: "Étudiant en cybersécurité à Safi, je conçois des applications web sécurisées dès la première ligne de code. Mon objectif : devenir testeur d'intrusion, pour aider les entreprises à trouver leurs failles avant les autres. Je cherche un stage de trois mois pour avancer vers ce métier.",
 }
 
 export const CHIFFRES = [
@@ -44,7 +44,7 @@ export const PROJETS = [
   { categorie: 'securite', nom: 'Bastion pfSense', accroche: 'Le périmètre sous contrôle.', icone: 'M40 6 L66 16 V32 C66 46 54 54 40 58 C26 54 14 46 14 32 V16 Z M28 32 L37 41 L53 24', texte: 'Pare-feu sous pfSense : segmentation, NAT, filtrage fin et DNS sinkholing.', outils: 'pfSense · FreeBSD', depot: 'Securite-Reseau-pfSense' },
   { categorie: 'securite', nom: 'Sentinelle Suricata', accroche: 'Bloquer avant d’alerter.', icone: 'M40 56 a26 26 0 1 1 0.1 0 M40 44 a14 14 0 1 1 0.1 0 M40 32 L58 14 M40 32 a2 2 0 1 0 0.1 0', texte: 'Prévention d’intrusion en coupure : règles sur mesure et blocage d’une attaque en direct.', outils: 'Suricata · iptables', depot: 'Syst-me-de-pr-vention-d-intrusion' },
   { categorie: 'securite', nom: 'GraphSense', accroche: 'Les réseaux vus en graphe.', icone: 'M12 44 L32 16 L52 40 L68 14 M12 44 L52 40 M32 16 L68 14 M12 44 a4 4 0 1 0 0.1 0 M32 16 a4 4 0 1 0 0.1 0 M52 40 a5 5 0 1 0 0.1 0 M68 14 a4 4 0 1 0 0.1 0', texte: 'Projet de fin d’études : transformer un réseau en graphe pour repérer les comptes suspects.', outils: 'Neo4j · Graph Data Science', depot: 'graphsense-pfe' },
-  { categorie: 'web', nom: 'Quiz', accroche: 'Apprendre en jouant.', icone: 'M14 10 H66 V50 H14 Z M24 22 H48 M24 32 H40 M24 42 H44 M54 30 L58 34 L64 26', texte: 'Quiz en direct par QR code, examens surveillés, trois langues, installable.', outils: 'React · Express · PostgreSQL', depot: 'quiz', enLigne: true },
+  { categorie: 'web', nom: 'Quiz', accroche: 'Apprendre en jouant.', icone: 'M14 10 H66 V50 H14 Z M24 22 H48 M24 32 H40 M24 42 H44 M54 30 L58 34 L64 26', texte: 'Quiz en direct par QR code, examens surveillés, trois langues, installable.', outils: 'React · Express · PostgreSQL', depot: 'quiz', enLigne: true, live: 'https://quiz.salehmahamatsaleh.com' },
   { categorie: 'web', nom: 'Comptoir', accroche: 'La papeterie de Safi, connectée.', icone: 'M16 22 H64 L60 54 H20 Z M28 22 V16 a12 12 0 0 1 24 0 V22 M30 34 H50', texte: 'Boutique et gestion d’une papeterie de Safi, avec une assistante qui remplit les listes scolaires.', outils: 'React · Express · PostgreSQL', depot: 'comptoir' },
   { categorie: 'web', nom: 'NdjamCar', accroche: 'Louer une voiture à N’Djaména.', icone: 'M10 40 V32 L18 20 H58 L68 32 V40 Z M10 40 H70 M22 46 a5 5 0 1 0 0.1 0 M58 46 a5 5 0 1 0 0.1 0 M20 30 H62', texte: 'Location de voitures : réservations, suivi des véhicules et alertes de zone.', outils: 'Next.js · Express · Prisma', depot: 'ndjamcar' },
   { categorie: 'web', nom: 'ANJS', accroche: 'La solidarité, en ligne.', icone: 'M40 50 C 20 38 12 30 12 22 a10 10 0 0 1 28 -6 a10 10 0 0 1 28 6 C 68 30 60 38 40 50 Z', texte: 'Plateforme de l’Association Nova Jeunesse pour la Solidarité : bénévoles, dons, événements.', outils: 'Next.js · Express · Prisma', depot: 'ANJS' },
@@ -83,6 +83,35 @@ export const COMPETENCES = [
   { groupe: 'Données', liste: 'PostgreSQL · MySQL · Neo4j · Pentaho · Power BI' },
   { groupe: 'Langues', liste: 'Français · Arabe · Anglais' },
 ]
+
+// Tous les petits textes du site (titres, boutons, intros), modifiables dans l'administration, onglet Textes
+export const TEXTES = {
+  accueilNote: "Salut, moi c'est",
+  boutonProjets: 'Voir mes projets',
+  boutonCv: 'Télécharger mon CV',
+  disponible: 'Disponible pour un stage de trois mois',
+  badgeTitre: 'Ouvert aux stages',
+  badgeTexte: '3 mois · cybersécurité',
+  parcoursNote: 'Mon itinéraire',
+  parcoursTitre: 'Du Tchad au Maroc',
+  valiseTitre: 'Ce que je sais faire',
+  valiseAide: 'Glisse ou tape sur une touche',
+  projetsNote: 'Mes projets',
+  projetsTitre: 'Rapporté du voyage',
+  projetsIntro: 'projets publics, du réseau au web.',
+  cvNote: "En un coup d'œil",
+  cvTitre: 'Mon CV en bref',
+  cvBouton: 'Télécharger le CV en PDF',
+  yummaNote: 'En dehors des cours',
+  yummaTitre: 'YümmaDev',
+  yummaIntro: "Ma marque de vidéos courtes : j'explique la cybersécurité et le développement web simplement, pour que chacun sache se protéger en ligne.",
+  yummaBouton: 'Voir les vidéos @yummadev',
+  contactNote: 'Prochaine destination',
+  contactTitre: 'Ton équipe ?',
+  contactTexte: 'Je cherche un stage de trois mois en cybersécurité, en réseaux ou en développement web sécurisé. Écris-moi, je réponds vite.',
+  formulaireTitre: 'Laisse-moi un message',
+  piedDePage: 'Conçu et développé par YümmaDev',
+}
 
 export const LIENS = [
   { icone: 'fa-github', texte: 'GitHub · SALEH9833', url: 'https://github.com/SALEH9833' },

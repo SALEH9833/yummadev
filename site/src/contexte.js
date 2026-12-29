@@ -13,6 +13,7 @@ export const DEFAUTS = {
   formation: D.FORMATION,
   experiences: D.EXPERIENCES,
   competences: D.COMPETENCES,
+  textes: D.TEXTES,
   fichiers: {},
 }
 
@@ -26,4 +27,10 @@ export const useFichier = (nom) => {
   const f = fichiers?.[nom]
   if (f?.maj) return `/api/fichier/${nom}?v=${Date.parse(f.maj) || 1}`
   return nom === 'cv' ? profil?.cv || ORIGINES.cv : ORIGINES[nom]
+}
+
+// Les petits textes du site : ceux de l'administration, complétés par ceux d'origine
+export const useTextes = () => {
+  const { textes } = useContext(ContexteContenu)
+  return { ...DEFAUTS.textes, ...(textes || {}) }
 }
