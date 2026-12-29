@@ -49,9 +49,9 @@ export async function demarrerTouches({toile,section,position,tours,touches}){
     for(const[w,h]of[[.5,.15],[.15,.5]]){const s=new T.Mesh(new T.PlaneGeometry(w,h),dk);s.rotation.y=Math.PI;s.position.z=-DEP/2-bev-.33;G.add(s)}
     S.add(G);return{G,s:0}});
   let x=position();
-  const arret=boucle(section,t=>{x=calm?position():mix(x,position(),.14);if(calm)t=0;const port=cam.aspect<1,k=port?clamp(Wd/4.3,.5,.9):1.3,gap=port?Wd*.72:Math.min(Wd*.33,4.6);
+  const arret=boucle(section,t=>{x=calm?position():mix(x,position(),.14);if(calm)t=0;const port=cam.aspect<1,k=port?clamp(Wd/4.6,.45,.8):1.15,gap=port?Wd*1.02:Math.min(Wd*.33,4.6),haut=port?.75:.85;
     caps.forEach((o,i)=>{const d=i-x,a=Math.abs(d);o.G.visible=a<2.6;if(!o.G.visible)return;o.s=calm?0:mix(o.s,tours[i],.06);
-      o.G.position.set(d*gap,-.1-Math.min(a,1.5)*(i%2?-.5:.55)*(port?1.6:1)+Math.sin(t*1.1+i*1.7)*.09,-a*1.5);
+      o.G.position.set(d*gap,haut-Math.min(a,1.5)*(i%2?-.35:.4)*(port?.6:1)+Math.sin(t*1.1+i*1.7)*.09,-a*1.5);
       o.G.rotation.set(-.42+Math.sin(t*.8+i)*.06,.42+d*.75+Math.sin(t*.6+i)*.12+o.s,-.12-d*.22);
       o.G.scale.setScalar(k*(1-Math.min(a,1.6)*.22))});
     r.render(S,cam)});

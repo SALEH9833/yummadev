@@ -20,7 +20,7 @@ export default function Accueil() {
             <a className="btn plein aimant" href="#projets"><i className="fa-solid fa-plane-departure" aria-hidden="true"></i>{T.boutonProjets}</a>
             <a className="btn vide aimant" href={lienCv} download="CV-Saleh-Mahamat-Saleh.pdf"><i className="fa-solid fa-download" aria-hidden="true"></i>{T.boutonCv}</a>
           </div>
-          <p className="dispo rv"><i className="fa-solid fa-circle-check" aria-hidden="true"></i>{T.disponible}</p>
+          <p className="dispo rv">{T.disponible}</p>
         </div>
         <div className="portrait rv" id="portrait">
           <svg className="boucle" viewBox="0 0 460 560" aria-hidden="true">

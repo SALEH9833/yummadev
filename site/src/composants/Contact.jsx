@@ -23,7 +23,7 @@ export default function Contact() {
             <p className="note rv">{T.contactNote}</p>
             <h2><Ecrit>{T.contactTitre}</Ecrit></h2>
             <p className="appel rv">{T.contactTexte}</p>
-            <p className="dispo clair rv"><i className="fa-solid fa-circle-check" aria-hidden="true"></i>{T.disponible}</p>
+            <p className="dispo clair rv">{T.disponible}</p>
             <div className="courrier rv">
               <span className="adresse"><i className="fa-solid fa-envelope" aria-hidden="true"></i>{PROFIL.email}</span>
               <a className="btn clair aimant" href={'mailto:' + PROFIL.email}><i className="fa-solid fa-paper-plane" aria-hidden="true"></i>Écrire</a>
