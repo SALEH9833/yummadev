@@ -78,3 +78,5 @@ v1.6.0 : logo YD, polices simples pour les grands titres, rôles en étiquettes 
 v1.6.1 : nom de la touche 3D affiché dans une étiquette sous les touches (plus de texte caché derrière), une seule touche à la fois sur téléphone, plus de points verts à côté de la disponibilité.
 
 v1.7.0 : touches 3D plus grandes qui tournent en boucle (après la dernière on revient à la première), nom de la touche sans cadre, tableau de bord dans l'administration (visites, messages, tâches, raccourcis), menu rangé par groupes, recherche et filtres, drapeaux des pays, export des messages en CSV, et images des projets à ajouter depuis l'administration.
+
+v1.8.0 : administration avec une vraie barre latérale (tiroir sur téléphone et tablette), fil d'Ariane, état des modifications, déconnexion automatique après 15 minutes sans activité avec une minute pour rester connecté, et en-tête du site corrigé sur téléphone.

@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SCHEMAS, verifier } from '../../../lib/schemas.js'
 import { DEFAUTS } from '../contexte.js'
 import Editeur from './Editeur.jsx'
 import Fichiers from './Fichiers.jsx'
 import Visiteurs from './Visiteurs.jsx'
 import Tableau from './Tableau.jsx'
+import Session from './Session.jsx'
 
 const ICONES = { profil: 'fa-user', chiffres: 'fa-hashtag', etapes: 'fa-route', savoirs: 'fa-suitcase', projets: 'fa-folder-open', cartes: 'fa-video', liens: 'fa-link', formation: 'fa-graduation-cap', experiences: 'fa-briefcase', competences: 'fa-list-check', fichiers: 'fa-image', textes: 'fa-font', visiteurs: 'fa-earth-africa', tableau: 'fa-gauge-high' }
 const SPECIAUX = { tableau: { titre: 'Tableau de bord', aide: 'Ton site en un coup d\'œil : visites, messages et ce qu\'il reste à faire.' }, fichiers: { titre: 'Photo et CV' }, visiteurs: { titre: 'Visiteurs', aide: 'Audience anonyme par pays et par région, et messages laissés avec accord dans le formulaire de contact.' } }
@@ -26,6 +27,18 @@ export default function Admin() {
   const [onglet, setOnglet] = useState('tableau')
   const [message, setMessage] = useState(null)
   const [envoi, setEnvoi] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const sortie = useRef(false)
+
+  // Quitter sans la question « modifications non enregistrées » (déconnexion volontaire ou automatique)
+  const quitter = useCallback((url) => { sortie.current = true; location.href = url }, [])
+  const aller = useCallback((k) => { setOnglet(k); setMenu(false); scrollTo({ top: 0 }) }, [])
+  useEffect(() => {
+    if (!menu) return
+    const f = (e) => { if (e.key === 'Escape') setMenu(false) }
+    addEventListener('keydown', f)
+    return () => removeEventListener('keydown', f)
+  }, [menu])
 
   useEffect(() => {
     (async () => {
@@ -46,7 +59,7 @@ export default function Admin() {
   // Prévient avant de quitter la page avec des modifications non enregistrées
   const modifiees = useMemo(() => ORDRE.filter((k) => !SPECIAUX[k] && JSON.stringify(brouillon[k]) !== JSON.stringify(contenu[k])), [brouillon, contenu])
   useEffect(() => {
-    const f = (e) => { if (modifiees.length) { e.preventDefault(); e.returnValue = '' } }
+    const f = (e) => { if (modifiees.length && !sortie.current) { e.preventDefault(); e.returnValue = '' } }
     addEventListener('beforeunload', f)
     return () => removeEventListener('beforeunload', f)
   }, [modifiees])
@@ -98,46 +111,62 @@ export default function Admin() {
   const modif = moi?.modifs?.[onglet]
   const sale = modifiees.includes(onglet)
 
+  const initiale = (moi.email || '?')[0].toUpperCase()
+
   return (
-    <div className="admin">
-      <header className="barre">
-        <span className="logo"><img src="/logo-clair.svg" alt="" width="30" height="30" />YümmaDev</span>
-        <span className="titre-barre">Administration</span>
-        <span className="espace"></span>
-        <span className="qui"><i className="fa-solid fa-circle-user" aria-hidden="true"></i>{moi.email}</span>
-        <a href="/" target="_blank" rel="noopener"><i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Voir le site</a>
-        <a href="/cdn-cgi/access/logout"><i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Se déconnecter</a>
-      </header>
-      {!moi.base && <p className="alerte">La base de données n'est pas encore reliée au projet Cloudflare : tu peux regarder, mais pas enregistrer.</p>}
-      <div className="corps">
+    <div className={'admin' + (menu ? ' menu-ouvert' : '')}>
+      <aside className="sidebar" id="menu-admin" aria-label="Menu de l'administration">
+        <div className="marque">
+          <img src="/logo-clair.svg" alt="" width="38" height="38" />
+          <div><b>YümmaDev</b><span>Administration</span></div>
+          <button className="fermer-menu" onClick={() => setMenu(false)} aria-label="Fermer le menu"><i className="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
         <nav className="onglets" aria-label="Parties du portfolio">
           {GROUPES.map(([nomGroupe, cles]) => (
             <div key={nomGroupe} className="groupe">
               <p className="nom-groupe">{nomGroupe}</p>
               {cles.map((k) => (
-                <button key={k} className={k === onglet ? 'actif' : ''} onClick={() => setOnglet(k)} aria-current={k === onglet ? 'page' : undefined}>
-                  <i className={'fa-solid ' + ICONES[k]} aria-hidden="true"></i>{(SPECIAUX[k] || SCHEMAS[k]).titre}
+                <button key={k} className={k === onglet ? 'actif' : ''} onClick={() => aller(k)} aria-current={k === onglet ? 'page' : undefined}>
+                  <i className={'fa-solid ' + ICONES[k]} aria-hidden="true"></i><span>{(SPECIAUX[k] || SCHEMAS[k]).titre}</span>
                   {modifiees.includes(k) && <span className="point" title="Modifications non enregistrées"></span>}
                 </button>
               ))}
             </div>
           ))}
         </nav>
+        <div className="compte">
+          <span className="avatar" aria-hidden="true">{initiale}</span>
+          <div className="qui"><b>Connecté</b><span>{moi.email}</span></div>
+          <button className="sortir" onClick={() => quitter('/cdn-cgi/access/logout')} aria-label="Se déconnecter" title="Se déconnecter"><i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i></button>
+        </div>
+      </aside>
+      <div className="voile-menu" onClick={() => setMenu(false)} aria-hidden="true"></div>
+
+      <div className="principal">
+        <header className="haut">
+          <button className="burger" onClick={() => setMenu(true)} aria-label="Ouvrir le menu" aria-expanded={menu} aria-controls="menu-admin"><i className="fa-solid fa-bars" aria-hidden="true"></i></button>
+          <div className="fil">
+            <span><span className="admin-mot">Administration <i className="fa-solid fa-chevron-right" aria-hidden="true"></i> </span>{GROUPES.find(([, l]) => l.includes(onglet))?.[0]}</span>
+            <b>{schema.titre}</b>
+          </div>
+          <span className="espace"></span>
+          {modifiees.length > 0 && <span className="etat-modif"><span></span>{modifiees.length} partie{modifiees.length > 1 ? 's' : ''} non enregistrée{modifiees.length > 1 ? 's' : ''}</span>}
+          <Session quitter={quitter} />
+          <a className="voir-site" href="/" target="_blank" rel="noopener" title="Voir le site"><i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Voir le site</span></a>
+        </header>
+        {!moi.base && <p className="alerte">La base de données n'est pas encore reliée au projet Cloudflare : tu peux regarder, mais pas enregistrer.</p>}
         <main className="zone">
           <div className="entete-zone">
-            <div>
-              <h1>{schema.titre}</h1>
-              {!SPECIAUX[onglet] && <p className="sous">{modif ? `Modifié le ${dateLisible(modif.maj)}` : 'Valeurs d\'origine du site'}</p>}
-              {schema.aide && <p className="aide">{schema.aide}</p>}
-            </div>
+            <h1>{schema.titre}</h1>
+            {!SPECIAUX[onglet] && <p className="sous">{modif ? `Modifié le ${dateLisible(modif.maj)}` : 'Valeurs d\'origine du site'}</p>}
+            {schema.aide && <p className="aide">{schema.aide}</p>}
           </div>
-          {onglet === 'tableau' && <Tableau contenu={contenu} moi={moi} aller={setOnglet} />}
+          {onglet === 'tableau' && <Tableau contenu={contenu} moi={moi} aller={aller} />}
           {onglet === 'visiteurs' && <Visiteurs annoncer={annoncer} />}
           {onglet === 'visiteurs' || onglet === 'tableau' ? null : onglet === 'fichiers'
             ? <Fichiers versions={contenu.fichiers} base={moi.base} annoncer={annoncer} misAJour={(nom, v) => setContenu((c) => { const f = { ...(c.fichiers || {}) }; if (v) f[nom] = v; else delete f[nom]; return { ...c, fichiers: f } })} />
             : <Editeur key={onglet} cle={onglet} schema={schema} annoncer={annoncer} valeur={brouillon[onglet]} changer={(v) => setBrouillon((b) => ({ ...b, [onglet]: v }))} />}
         </main>
-      </div>
       {!SPECIAUX[onglet] && <footer className="actions">
         {message && <p className={'message ' + message.type} role="status">{message.texte}</p>}
         <span className="espace"></span>
@@ -146,6 +175,7 @@ export default function Admin() {
         <button className="bouton" onClick={enregistrer} disabled={!sale || envoi || !moi.base}>{envoi ? 'Enregistrement…' : 'Enregistrer'}</button>
       </footer>}
       {SPECIAUX[onglet] && message && <footer className="actions"><p className={'message ' + message.type} role="status">{message.texte}</p></footer>}
+      </div>
     </div>
   )
 }

@@ -54,7 +54,7 @@ export default function Navigation({ choisirFiltre }) {
   return (
     <>
       <nav aria-label="Navigation" className={compact ? 'compact' : ''}>
-        <a className="logo" href="#accueil"><img src="/logo.svg" alt="" width="32" height="32" />{PROFIL.prenom}</a>
+        <a className="logo" href="#accueil" aria-label={"Accueil, " + PROFIL.prenom}><img src="/logo.svg" alt="" width="32" height="32" /><span className="nom-logo">{PROFIL.prenom}</span></a>
         <a href="#parcours" className={'masque' + (actif === 'parcours' ? ' actif' : '')}>Parcours</a>
         <button ref={bouton} aria-haspopup="true" aria-expanded={ouvert} aria-controls="menu" className={actif === 'projets' ? 'actif' : ''}
           onClick={() => (ouvert ? setOuvert(false) : ouvrir())} onMouseEnter={sourisFine ? ouvrir : undefined} onMouseLeave={sourisFine ? quitter : undefined}>
