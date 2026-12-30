@@ -32,7 +32,13 @@ export default function Admin() {
   const sortie = useRef(false)
 
   // Quitter sans la question « modifications non enregistrées » (déconnexion volontaire ou automatique)
-  const quitter = useCallback((url) => { sortie.current = true; location.href = url }, [])
+  const adresseSortie = moi?.sortie || '/cdn-cgi/access/logout'
+  const quitter = useCallback(async () => {
+    sortie.current = true
+    // 1. efface le jeton de ce site, 2. ferme la session Cloudflare Access de l'équipe
+    try { await fetch('/cdn-cgi/access/logout', { credentials: 'include', redirect: 'manual', cache: 'no-store' }) } catch { /* on continue */ }
+    location.href = adresseSortie
+  }, [adresseSortie])
   const aller = useCallback((k) => { setOnglet(k); setMenu(false); scrollTo({ top: 0 }) }, [])
   useEffect(() => {
     if (!menu) return
@@ -138,7 +144,7 @@ export default function Admin() {
         <div className="compte">
           <span className="avatar" aria-hidden="true">{initiale}</span>
           <div className="qui"><b>Connecté</b><span>{moi.email}</span></div>
-          <button className="sortir" onClick={() => quitter('/cdn-cgi/access/logout')} aria-label="Se déconnecter" title="Se déconnecter"><i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i></button>
+          <button className="sortir" onClick={quitter} aria-label="Se déconnecter" title="Se déconnecter"><i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i></button>
         </div>
       </aside>
       <div className="voile-menu" onClick={() => setMenu(false)} aria-hidden="true"></div>

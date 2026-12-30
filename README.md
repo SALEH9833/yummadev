@@ -84,3 +84,5 @@ v1.7.0 : touches 3D plus grandes qui tournent en boucle (après la dernière on 
 v1.8.0 : administration avec une vraie barre latérale (tiroir sur téléphone et tablette), fil d'Ariane, état des modifications, déconnexion automatique après 15 minutes sans activité avec une minute pour rester connecté, et en-tête du site corrigé sur téléphone.
 
 v1.9.0 : onglet Trafic dans l'administration avec les statistiques Cloudflare Web Analytics du portfolio et du quiz : visites, pages vues, pays, appareils, systèmes, navigateurs, sources et pages. Styles des barres et des filtres rétablis.
+
+v1.9.1 : la déconnexion (bouton ou délai de 15 minutes) ferme aussi la session Cloudflare Access de l'équipe, pour que le code soit redemandé à la reconnexion.
